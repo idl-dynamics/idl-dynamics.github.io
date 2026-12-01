@@ -6,6 +6,7 @@ Değişince: python3 go/uret.py → commit.
 Tıklama işareti: hub.idldynamics.com/sosyal-medya/t.txt (Oracle Caddy hub.log) → sosyal/sunucu/tiklama.py günlük özet."""
 from pathlib import Path
 import html
+import os
 
 D = Path(__file__).resolve().parent
 # ad: (başlık, dil, ios, android paketi|None, masaüstü, kaynak, "yakında" notu)
@@ -18,6 +19,10 @@ GO = {
     "attendance": ("IDL Attendance", "en", "https://apps.apple.com/app/id6760389433", "com.idldynamics.attendance", "/attendance/", "ig_at_en", ""),
     "yoklama": ("IDL Attendance", "tr", "https://apps.apple.com/app/id6760389433", "com.idldynamics.attendance", "/attendance/", "ig_at_tr", ""),
     "rozet": ("Rozet", "tr", "https://apps.apple.com/app/id6824834147", "com.idldynamics.rozet", "/rozet/", "ig_rozet", ""),  # Play üretimde (11.11)
+    # ATIF-2 (01.12): yayında değil → mağaza adresi yok (None); sayfa masaüstü tanıtımına gider, ağaç sosyal profillere bağlanabilir
+    "kpss": ("KPSS Sınav Koçu", "tr", None, None, "/kpss/", "ig_kpss", ""),
+    "ales": ("ALES Sınav Koçu", "tr", None, None, "/ales/", "ig_ales", ""),
+    "dgs": ("DGS Sınav Koçu", "tr", None, None, "/dgs/", "ig_dgs", ""),
     "mathdoku": ("MathDoku X", "en", "https://apps.apple.com/app/id6759137802", "com.idldynamics.mathdoku", "/mathdoku/", "ig_md", ""),
 }
 YAZI = {"tr": ("Mağazaya yönlendiriliyorsun…", "App Store", "Google Play"),
@@ -25,11 +30,22 @@ YAZI = {"tr": ("Mağazaya yönlendiriliyorsun…", "App Store", "Google Play"),
         "fi": ("Siirrytään kauppaan…", "App Store", "Google Play"),
         "id": ("Membuka toko aplikasi…", "App Store", "Google Play")}
 
+PT = os.environ.get("APPLE_PT", "")  # ATIF-1: ASC › Analytics › Kampanya bağlantısı jetonu (gizli değil); boşsa pt eklenmez
+
+
+def apple_adres(ios: str, kaynak: str, pt: str = PT) -> str:
+    """ATIF-1: App Store adresine ct=<kaynak>&mt=8 (+pt) → ASC'de kampanyaya göre indirme. ios boşsa boş."""
+    if not ios:
+        return ""
+    return ios + "?" + (f"pt={pt}&" if pt else "") + f"ct={kaynak}&mt=8"
+
+
 for ad, (baslik, dil, ios, paket, masa, kaynak, yakinda) in GO.items():
     play = (f"https://play.google.com/store/apps/details?id={paket}&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3D{kaynak}"
             if paket else "")
     y = YAZI[dil]
-    dugme = f'<a href="{html.escape(ios)}">{y[1]}</a>' + (f'<a href="{html.escape(play)}">{y[2]}</a>' if play else "")
+    ios = apple_adres(ios, kaynak)
+    dugme = (f'<a href="{html.escape(ios)}">{y[1]}</a>' if ios else "") + (f'<a href="{html.escape(play)}">{y[2]}</a>' if play else "")
     not_ = f"<p>{html.escape(yakinda)}</p>" if yakinda else ""
     sayfa = f"""<!doctype html>
 <html lang="{dil}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -46,7 +62,7 @@ if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))fetch(u,{{mode:"no-cors",kee
 (function(){{var ua=navigator.userAgent||"";
 var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 var android=/android/i.test(ua);var play={play!r};
-if(ios)location.replace({ios!r});else if(android){{if(play)location.replace(play);}}else location.replace({masa!r});}})();
+if(ios&&{ios!r})location.replace({ios!r});else if(android&&!{play!r})location.replace({masa!r});else if(android){{if(play)location.replace(play);}}else location.replace({masa!r});}})();
 </script></body></html>
 """
     (D / ad).mkdir(exist_ok=True)
