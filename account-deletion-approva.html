@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account and Data Deletion - Approva</title>
+<style>
+  :root {
+    --ana: #2F6FDE;
+    --ink: #1A1A2E;
+    --muted: #6B7280;
+    --bg: #FAFAFC;
+    --card: #FFFFFF;
+    --border: #E5E7EB;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  .badge {
+    display: inline-block;
+    background: #E3ECFC;
+    color: var(--ana);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+  }
+  .updated {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 40px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 28px;
+    margin-bottom: 16px;
+  }
+  .card h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--ana);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .card p, .card li {
+    color: #374151;
+    font-size: 15px;
+    margin: 0;
+  }
+  .card ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+  }
+  .card ul li + li { margin-top: 6px; }
+  strong { color: var(--ink); }
+  a { color: var(--ana); text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  /* Hesap silme adimlari — sayfanin en cok aranan bolumu (App Store 5.1.1(v)
+     incelemesi dogrudan buraya bakar), bu yuzden gorsel olarak one cikarilir. */
+  .path {
+    background: #EEF3FD;
+    border: 1px solid #C5D6F7;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 12px 0 0;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .path strong { white-space: nowrap; }
+  .note {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 40px;
+  }
+
+  .ozet { background:#EEF3FD; border:1px solid #C5D6F7; border-radius:16px; padding:20px 24px; margin-bottom:16px; }
+  .ozet p { margin:0; font-size:15px; } .ozet ul { margin:8px 0 0; padding-left:20px; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--border); vertical-align:top; color:#374151; }
+  th { color:var(--ink); font-weight:700; }
+  nav.diger { text-align:center; margin-top:24px; font-size:14px; } nav.diger a { margin:0 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Approva</span>
+  <h1>Account and Data Deletion</h1>
+  <div class="updated">Last updated: 10 December 2026 · Son güncelleme: 10 Aralık 2026</div>
+  <div class="card"><h2><span class="num">1</span>Delete in the app</h2><p>Approva by IDL Dynamics lets you delete your account and all related data directly in the app:</p><div class="path">In the app: <strong>Profile</strong> → scroll down → <strong>Delete account</strong> → <strong>Delete</strong></div><p class="note">Deletion is immediate and permanent. Active Google Play subscriptions are not cancelled automatically — cancel them in Google Play › Payments &amp; subscriptions.</p></div>
+  <div class="card"><h2><span class="num">2</span>Delete without the app</h2><p>E-mail <a href="mailto:idldynamics@gmail.com">idldynamics@gmail.com</a> with the subject <strong>"Approva data deletion"</strong> from the Google address you signed in with. We verify the request and delete your account within 30 days, then confirm by e-mail.</p></div>
+  <div class="card"><h2><span class="num">3</span>What is deleted</h2><ul><li>Your profile (Google account ID, e-mail, name, language, time zone, device integrity record)</li><li>Apps you added, rounds, round memberships and daily usage records</li><li>Feedback you wrote, your credits and credit history</li><li>Notification tokens and stored purchase events</li></ul></div>
+  <div class="card"><h2><span class="num">4</span>What is kept</h2><p>Nothing is kept in our database after deletion. Encrypted backups are overwritten within 14 days. Google Play and RevenueCat may keep transaction records they are legally required to keep.</p></div>
+  <div class="card"><h2><span class="num">5</span>Türkçe</h2><p>Hesabını ve tüm verini uygulamadan silebilirsin:</p><div class="path">Uygulamada: <strong>Profile (Profil)</strong> → aşağı kaydır → <strong>Delete account (Hesabı sil)</strong> → <strong>Delete (Sil)</strong></div><p>Uygulamaya erişemiyorsan giriş yaptığın Google adresinden <a href="mailto:idldynamics@gmail.com">idldynamics@gmail.com</a> adresine «Approva veri silme» konulu e-posta gönder; 30 gün içinde sileriz. Silinenler: profil, uygulamalar, halkalar, kullanım kayıtları, geri bildirimler, krediler, bildirim anahtarları, satın alma olayları. Şifreli yedekler 14 gün içinde üzerine yazılır. Etkin aboneliği Google Play'den ayrıca iptal etmelisin.</p></div>
+
+  <nav class="diger"><a href="approva-privacy.html">Privacy</a><a href="approva-terms.html">Terms</a><a href="account-deletion-approva.html">Account deletion</a></nav>
+  <footer>© 2026 IDL Dynamics. Approva is not affiliated with, endorsed or sponsored by Google LLC. Google Play is a trademark of Google LLC.</footer>
+</div>
+</body>
+</html>
