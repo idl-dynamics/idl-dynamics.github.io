@@ -19,10 +19,14 @@ GO = {
     "attendance": ("IDL Attendance", "en", "https://apps.apple.com/app/id6760389433", "com.idldynamics.attendance", "/attendance/", "ig_at_en", ""),
     "yoklama": ("IDL Attendance", "tr", "https://apps.apple.com/app/id6760389433", "com.idldynamics.attendance", "/attendance/", "ig_at_tr", ""),
     "rozet": ("Rozet", "tr", "https://apps.apple.com/app/id6824834147", "com.idldynamics.rozet", "/rozet/", "ig_rozet", ""),  # Play üretimde (11.11)
-    # ATIF-2 (01.12): yayında değil → mağaza adresi yok (None); sayfa masaüstü tanıtımına gider, ağaç sosyal profillere bağlanabilir
-    "kpss": ("KPSS Sınav Koçu", "tr", None, None, "/kpss/", "ig_kpss", ""),
-    "ales": ("ALES Sınav Koçu", "tr", None, None, "/ales/", "ig_ales", ""),
-    "dgs": ("DGS Sınav Koçu", "tr", None, None, "/dgs/", "ig_dgs", ""),
+    # Sınav ailesi (15.12): None = o mağazada yayında değil → tanıtım sayfasına gider. Yayına çıkınca doldur; tanıtım rozetleri de buradan (uret_tanitim.py)
+    "kpss": ("KPSS Sınav Koçu", "tr", "https://apps.apple.com/app/id6829633900", "com.idldynamics.kpss", "/kpss/", "ig_kpss", ""),
+    "ales": ("ALES Sınav Koçu", "tr", "https://apps.apple.com/app/id6832862100", "com.idldynamics.ales", "/ales/", "ig_ales", ""),
+    "dgs": ("DGS Sınav Koçu", "tr", "https://apps.apple.com/app/id6835034959", "com.idldynamics.dgs", "/dgs/", "ig_dgs", ""),
+    "lgs": ("LGS Sınav Koçu", "tr", None, "com.idldynamics.lgs", "/lgs/", "ig_lgs", ""),  # App Store id6837679523 incelemede
+    "yks": ("YKS Sınav Koçu", "tr", None, None, "/yks/", "ig_yks", ""),  # id6840903284 · com.idldynamics.yks
+    "yds": ("YDS Sınav Koçu", "tr", None, None, "/yds/", "ig_yds", ""),  # id6840905414 · com.idldynamics.yds
+    "approva": ("Approva", "en", None, None, "/approva/", "ig_approva", ""),  # yalnız Android · com.idldynamics.closedtest
     "mathdoku": ("MathDoku X", "en", "https://apps.apple.com/app/id6759137802", "com.idldynamics.mathdoku", "/mathdoku/", "ig_md", ""),
 }
 YAZI = {"tr": ("Mağazaya yönlendiriliyorsun…", "App Store", "Google Play"),

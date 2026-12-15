@@ -74,12 +74,9 @@
     <li><b>Reklam yok, kayıt gerekmez</b><span>Hemen başlarsın; sorular uygulamanın içinde, internetsiz de çalışır.</span></li>
   </ul>
 
-  <!-- Mağazada yayında değil: rozetler pasif, cihaz yönlendirmesi YOK (yayınlanmamış mağaza sayfasına gönderilmez).
-       Yayın günü: href'leri ekle, pasif sınıfını kaldır, Rozet sayfasındaki yönlendirme betiğini ve apple-itunes-app etiketini ekle. -->
   <div class="rozetler">
-    <span class="rozet pasif"><img alt="App Store (yakında)" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr"></span>
-    <span class="rozet pasif"><img alt="Google Play (yakında)" src="https://play.google.com/intl/en_us/badges/static/images/badges/tr_badge_web_generic.png"></span>
-    <p class="yakinda">Kasım 2026 sonunda App Store ve Google Play&#x27;de.</p>
+    <a class="rozet" id="ios" href="https://apps.apple.com/app/id6829633900"><img alt="App Store&#x27;dan indirin" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr"></a>
+    <a class="rozet" id="android" href="https://play.google.com/store/apps/details?id=com.idldynamics.kpss"><img alt="Google Play&#x27;den alın" src="https://play.google.com/intl/en_us/badges/static/images/badges/tr_badge_web_generic.png"></a>
   </div>
 
   <p class="not">KPSS Sınav Koçu bağımsız bir çalışma uygulamasıdır; ÖSYM veya herhangi bir kamu kurumu ile bağlantılı değildir.<br>
@@ -88,5 +85,17 @@
     <a class="yasal" href="https://idldynamics.com/account-deletion-kpss.html">Veri silme</a>
   </p>
 </div>
+
+<script>
+(function () {
+  // Cihaza göre tek adımda mağazaya; arama botları yönlendirilmez (Rozet sayfasıyla aynı). Yayında olmayan mağazada bağ yok → kalır.
+  var ua = navigator.userAgent || '';
+  if (/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua)) return;
+  var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios && !/android/i.test(ua)) return;
+  var bag = document.getElementById(ios ? 'ios' : 'android');
+  if (bag) location.replace(bag.getAttribute('href'));
+})();
+</script>
 </body>
 </html>

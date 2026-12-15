@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Approva — closed testing with other Android developers</title>
+<meta name="description" content="Android developers test each other&#x27;s apps in rounds, so a closed test has active testers every day.">
+<meta property="og:title" content="Approva — closed testing with other Android developers">
+<meta property="og:description" content="Run your closed test with developers who really use your app.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://idldynamics.com/approva/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://idldynamics.com/approva/">
+<style>
+  :root {
+    color-scheme: dark;
+    --metin: #F5F5FF;
+    --solgun: #A9AECF;
+    --cok-solgun: #7F86AB;
+    --marka: #4F6AF5;
+  }
+  * { box-sizing: border-box; }
+  body{
+    margin:0; min-height:100svh; display:grid; place-items:center; padding:32px 24px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(135deg,#1B1E3D,#2E2270); color:var(--metin); text-align:center;
+  }
+  .kutu{ width:100%; max-width:420px; }
+
+  .logo{
+    width:84px; height:84px; margin:0 auto 18px; border-radius:22px;
+    background:rgba(255,255,255,.08); display:grid; place-items:center;
+    font-size:38px; line-height:1;
+  }
+  h1{ font-size:30px; margin:0 0 6px; letter-spacing:-.5px; }
+  p.slogan{ color:var(--solgun); margin:0 0 26px; font-size:15px; line-height:1.5; }
+
+  /* Ozellikler: sayfa "indir" demeden once NE OLDUGUNU soylesin. */
+  ul.ozellikler{
+    list-style:none; margin:0 0 28px; padding:0; text-align:left;
+    display:grid; gap:10px;
+  }
+  ul.ozellikler li{
+    background:rgba(255,255,255,.06); border-radius:12px; padding:12px 14px;
+    font-size:14px; line-height:1.45; color:var(--metin);
+  }
+  ul.ozellikler li b{ display:block; font-size:14px; margin-bottom:2px; }
+  ul.ozellikler li span{ color:var(--solgun); }
+
+  /* Magaza rozetleri: resmi gorseller (Apple Marketing Tools / Google Play).
+     Kendi cizdigimiz taklit rozet marka kilavuzlarina aykiridir. */
+  .rozetler{ display:grid; gap:12px; justify-items:center; }
+  .rozet{ display:inline-block; line-height:0; }
+  .rozet img{ height:54px; width:auto; }
+  .rozet.pasif{ opacity:.45; pointer-events:none; filter:grayscale(1); }
+  p.yakinda{ color:var(--cok-solgun); font-size:12px; margin:6px 0 0; }
+
+  p.not{ color:var(--cok-solgun); font-size:12px; margin-top:26px; line-height:1.6; }
+  a.yasal{ color:var(--cok-solgun); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Approva — closed testing with other Android developers", "operatingSystem": "Android", "applicationCategory": "DeveloperApplication", "inLanguage": "en", "description": "Android developers test each other's apps in rounds, so a closed test has active testers every day.", "url": "https://idldynamics.com/approva/", "publisher": {"@type": "Organization", "name": "IDL Dynamics", "url": "https://idldynamics.com/"}}</script>
+</head>
+<body>
+<div class="kutu">
+  <div class="logo" aria-hidden="true">🧪</div>
+  <h1>Approva</h1>
+  <p class="slogan">Run your closed test with developers who really use your app.</p>
+
+  <ul class="ozellikler">
+    <li><b>Testing rounds</b><span>You join a round of developers; everyone uses everyone&#x27;s app.</span></li>
+    <li><b>Daily progress</b><span>See which of the 14 days count and which apps are waiting for you today.</span></li>
+    <li><b>Real feedback</b><span>Testers write feedback on your app during the round.</span></li>
+    <li><b>Credits for testing</b><span>Testing other apps earns the credits you use for your own round.</span></li>
+  </ul>
+
+  <div class="rozetler">
+    <span class="rozet pasif"><img alt="Google Play (coming soon)" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"></span>
+    <p class="yakinda">Coming soon to Google Play.</p>
+  </div>
+
+  <p class="not">Approva is an independent app. It is not affiliated with or endorsed by Google, and it does not guarantee production access.<br>
+    <a class="yasal" href="https://idldynamics.com/approva-privacy.html">Privacy</a> ·
+    <a class="yasal" href="https://idldynamics.com/approva-terms.html">Terms</a> ·
+    <a class="yasal" href="https://idldynamics.com/account-deletion-approva.html">Delete data</a>
+  </p>
+</div>
+
+<script>
+(function () {
+  // Cihaza göre tek adımda mağazaya; arama botları yönlendirilmez (Rozet sayfasıyla aynı). Yayında olmayan mağazada bağ yok → kalır.
+  var ua = navigator.userAgent || '';
+  if (/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua)) return;
+  var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios && !/android/i.test(ua)) return;
+  var bag = document.getElementById(ios ? 'ios' : 'android');
+  if (bag) location.replace(bag.getAttribute('href'));
+})();
+</script>
+</body>
+</html>

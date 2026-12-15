@@ -39,4 +39,8 @@
   <url><loc>https://idldynamics.com/dgs/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://idldynamics.com/dgs-privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://idldynamics.com/account-deletion-dgs.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://idldynamics.com/lgs/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://idldynamics.com/yks/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://idldynamics.com/yds/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://idldynamics.com/approva/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
