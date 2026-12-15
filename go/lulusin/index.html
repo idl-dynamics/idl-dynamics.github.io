@@ -7,11 +7,15 @@ main{text-align:center;padding:24px}a{display:block;margin:10px auto;padding:12p
 <script>
 // location.replace: geçmişe kayıt bırakmaz, mağazadan geri dönen bu sayfaya düşmez.
 // Tıklama sayımı (SOS7): çerezsiz işaret, yalnız bağlantı adı + yönlendiren ALAN ADI; IP/kimlik tutulmaz (sosyal/sunucu/tiklama.py).
+var K={"uas": "eff0545c-8a7c-48bb-9368-72b616ff1167", "soal": "db2331f4-aeab-4cd2-8830-47b1d06acc11", "bmp": "7c3d9810-46f2-4691-87d6-6c2431f95449"},V="uas",B="2027-01-22",k="",istenen="";
+try{istenen=(new URLSearchParams(location.search).get("k")||"").toLowerCase();}catch(e){}
+if(Object.prototype.hasOwnProperty.call(K,istenen))k=istenen;
+var P=k||(V&&(!B||new Date().toISOString().slice(0,10)<B)?V:"");
 (function(){try{var r="";try{r=document.referrer?new URL(document.referrer).hostname:"";}catch(e){}
-var u="https://hub.idldynamics.com/sosyal-medya/t.txt?g=lulusin&r="+encodeURIComponent(r);
+var u="https://hub.idldynamics.com/sosyal-medya/t.txt?g=lulusin"+(k?"-"+k:"")+"&r="+encodeURIComponent(r);
 if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))fetch(u,{mode:"no-cors",keepalive:true,credentials:"omit"});}catch(e){}})();
 (function(){var ua=navigator.userAgent||"";
 var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 var android=/android/i.test(ua);var play='https://play.google.com/store/apps/details?id=com.lulusin.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dig_lulusin';
-if(ios&&'https://apps.apple.com/app/id6808125443?ct=ig_lulusin&mt=8')location.replace('https://apps.apple.com/app/id6808125443?ct=ig_lulusin&mt=8');else if(android&&!'https://play.google.com/store/apps/details?id=com.lulusin.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dig_lulusin')location.replace('/lulusin/');else if(android){if(play)location.replace(play);}else location.replace('/lulusin/');})();
+if(ios&&'https://apps.apple.com/app/id6808125443?ct=ig_lulusin&mt=8')location.replace('https://apps.apple.com/app/id6808125443?ct=ig_lulusin&mt=8'+(P?"&ppid="+K[P]:""));else if(android&&!'https://play.google.com/store/apps/details?id=com.lulusin.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dig_lulusin')location.replace('/lulusin/');else if(android){if(play)location.replace(play);}else location.replace('/lulusin/');})();
 </script></body></html>
