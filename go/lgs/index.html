@@ -12,6 +12,8 @@ try{istenen=(new URLSearchParams(location.search).get("k")||"").toLowerCase();}c
 if(Object.prototype.hasOwnProperty.call(K,istenen))k=istenen;
 var P=k||(V&&(!B||new Date().toISOString().slice(0,10)<B)?V:"");
 (function(){try{var r="";try{r=document.referrer?new URL(document.referrer).hostname:"";}catch(e){}
+// Uygulama içi tarayıcı (Telegram botu, forum) yönlendiren göndermez → ?r=<kaynak> (yalnız [a-z0-9_-], ≤30) «p:» önekiyle
+if(!r){try{var q=(new URLSearchParams(location.search).get("r")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,30);if(q)r="p:"+q;}catch(e){}}
 var u="https://hub.idldynamics.com/sosyal-medya/t.txt?g=lgs"+(k?"-"+k:"")+"&r="+encodeURIComponent(r);
 if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))fetch(u,{mode:"no-cors",keepalive:true,credentials:"omit"});}catch(e){}})();
 (function(){var ua=navigator.userAgent||"";
