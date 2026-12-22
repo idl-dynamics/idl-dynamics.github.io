@@ -22,10 +22,11 @@ class T(unittest.TestCase):
     def test_magaza_adresleri(self):
         """15.12: KPSS/ALES/DGS yayındayken adresleri None kalmıştı; yayında olmayana mağaza adresi yazılmaz."""
         h = {ad: (Y / ad / "index.html").read_text(encoding="utf-8") for ad in ("kpss", "ales", "dgs", "lgs", "yks", "yds", "approva")}
-        for ad in ("kpss", "ales", "dgs"):
+        for ad in ("kpss", "ales", "dgs", "yks"):  # 22.12: YKS iki mağazada yayında (iTunes lookup + Play 200 ölçüldü)
             self.assertIn("apps.apple.com/app/id", h[ad]); self.assertIn(f"id=com.idldynamics.{ad}&", h[ad])
+        self.assertIn("apps.apple.com/app/id6840905414", h["yds"]); self.assertNotIn("store/apps/details", h["yds"])  # YDS: yalnız App Store
         self.assertIn("id=com.idldynamics.lgs&", h["lgs"]); self.assertNotIn("apps.apple.com", h["lgs"])
-        for ad in ("yks", "yds", "approva"):
+        for ad in ("approva",):
             self.assertNotIn("apps.apple.com", h[ad]); self.assertNotIn("store/apps/details", h[ad])
 
     def _ac(self, ad, sorgu="", ua="iPhone", gun="2026-12-16"):

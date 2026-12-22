@@ -3,3 +3,5 @@ Allow: /
 Disallow: /go/
 
 Sitemap: https://idldynamics.com/sitemap.xml
+Sitemap: https://idldynamics.com/soru/sitemap.xml
+Sitemap: https://idldynamics.com/geri_sayim_sitemap.xml
