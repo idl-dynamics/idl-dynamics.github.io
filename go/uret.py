@@ -83,15 +83,21 @@ var K={json.dumps(kitle[2])},V={json.dumps(kitle[0])},B={json.dumps(kitle[1])},k
 try{{istenen=(new URLSearchParams(location.search).get("k")||"").toLowerCase();}}catch(e){{}}
 if(Object.prototype.hasOwnProperty.call(K,istenen))k=istenen;
 var P=k||(V&&(!B||new Date().toISOString().slice(0,10)<B)?V:"");
-(function(){{try{{var r="";try{{r=document.referrer?new URL(document.referrer).hostname:"";}}catch(e){{}}
-// Uygulama içi tarayıcı (Telegram botu, forum) yönlendiren göndermez → ?r=<kaynak> (yalnız [a-z0-9_-], ≤30) «p:» önekiyle
-if(!r){{try{{var q=(new URLSearchParams(location.search).get("r")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,30);if(q)r="p:"+q;}}catch(e){{}}}}
+// Kaynak: ?r=<kaynak> (yalnız [a-z0-9_-], ≤30). Kendi sitemizden gelen tıklama r taşımıyorsa «site» sayılır.
+var R="",Y="";
+try{{R=(new URLSearchParams(location.search).get("r")||"").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,30);}}catch(e){{}}
+try{{Y=document.referrer?new URL(document.referrer).hostname:"";}}catch(e){{}}
+if(/(^|\\.)idldynamics\\.com$/.test(Y)){{Y="";R=R||"site";}}
+// Mağaza etiketi: kaynak biliniyorsa Instagram etiketinin yerine geçer (App Store ct en çok 30 karakter).
+function E(a){{if(!R)return a;var c=(R+"_{ad}").slice(0,30);return a.replace(/([?&]ct=)[^&]*/,"$1"+c).replace(/utm_source%3D.*$/,"utm_source%3D"+R+"%26utm_medium%3Dgo%26utm_campaign%3D"+c);}}
+try{{document.querySelectorAll("main a").forEach(function(a){{a.href=E(a.href);}});}}catch(e){{}}
+(function(){{try{{var r=Y||(R?"p:"+R:"");   // yönlendiren yoksa «p:» önekli kaynak (sosyal/sunucu/tiklama.py)
 var u="https://hub.idldynamics.com/sosyal-medya/t.txt?g={ad}"+(k?"-"+k:"")+"&r="+encodeURIComponent(r);
 if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))fetch(u,{{mode:"no-cors",keepalive:true,credentials:"omit"}});}}catch(e){{}}}})();
 (function(){{var ua=navigator.userAgent||"";
 var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 var android=/android/i.test(ua);var play={play!r};
-if(ios&&{ios!r})location.replace({ios!r}+(P?"&ppid="+K[P]:""));else if(android&&!{play!r})location.replace({masa!r});else if(android){{if(play)location.replace(play);}}else location.replace({masa!r});}})();
+if(ios&&{ios!r})location.replace(E({ios!r})+(P?"&ppid="+K[P]:""));else if(android&&!{play!r})location.replace({masa!r});else if(android){{if(play)location.replace(E(play));}}else location.replace({masa!r});}})();
 </script></body></html>
 """
     (D / ad).mkdir(exist_ok=True)

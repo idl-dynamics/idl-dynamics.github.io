@@ -29,13 +29,13 @@ class T(unittest.TestCase):
         for ad in ("approva",):
             self.assertNotIn("apps.apple.com", h[ad]); self.assertNotIn("store/apps/details", h[ad])
 
-    def _ac(self, ad, sorgu="", ua="iPhone", gun="2026-12-16"):
+    def _ac(self, ad, sorgu="", ua="iPhone", gun="2026-12-16", ref=""):
         """Sayfanın betiğini gerçekten çalıştırır (node); dönen: (gidilen adres, sayım adresi)."""
         import json, re, subprocess
         js = re.search(r"<script>(.*)</script>", (Y / ad / "index.html").read_text(encoding="utf-8"), re.S).group(1)
-        on = ("var G='',S='';var location={search:%s,replace:function(x){G=x}};var document={referrer:''};"
+        on = ("var G='',S='';var location={search:%s,replace:function(x){G=x}};var document={referrer:%s};"
               "Object.defineProperty(globalThis,'navigator',{value:{userAgent:%s,platform:'',maxTouchPoints:0,sendBeacon:function(u){S=u;return true}},configurable:true});"
-              "var _D=Date;Date=class extends _D{constructor(){super(%s)}};" % (json.dumps(sorgu), json.dumps(ua), json.dumps(gun + "T12:00:00Z")))
+              "var _D=Date;Date=class extends _D{constructor(){super(%s)}};" % (json.dumps(sorgu), json.dumps(ref), json.dumps(ua), json.dumps(gun + "T12:00:00Z")))
         return json.loads(subprocess.run(["node", "-e", on + js + ";console.log(JSON.stringify([G,S]))"], capture_output=True, text=True, check=True).stdout)
 
     def test_kitle_sayfasi(self):
@@ -50,6 +50,27 @@ class T(unittest.TestCase):
             self.assertEqual(g, self._ac(ad, "?k=constructor")[0], ad)   # tanınmayan ek → varsayılan
         self.assertNotIn("ppid", self._ac("rozet", gun="2026-12-28")[0])        # sınav geçince normal sayfa
         self.assertIn("ppid", self._ac("rozet", "?k=temel", gun="2027-03-01")[0])
+
+    def test_kaynak_magaza_etiketine_gecer(self):
+        """24.12: sitedeki soru sayfasından gelen tıklama mağazada Instagram sayılıyor, sayacımızda da kaynağı kayboluyordu."""
+        site = "https://idldynamics.com/soru/kpss/x/"
+        for ref in ("", site, "https://www.idldynamics.com/"):
+            g, s = self._ac("kpss", "?r=soru", ref=ref)
+            self.assertIn("?ct=soru_kpss&mt=8&ppid=", g); self.assertTrue(s.endswith("?g=kpss&r=p%3Asoru"), s)
+        g, _ = self._ac("kpss", "?r=soru", ua="Android", ref=site)
+        self.assertTrue(g.endswith("id=com.idldynamics.kpss&referrer=utm_source%3Dsoru%26utm_medium%3Dgo%26utm_campaign%3Dsoru_kpss"), g)
+        self.assertIn("ct=site_kpss&", self._ac("kpss", ref=site)[0])           # sitedeki kaynaksız bağlantı
+        for ad, v in u.GO.items():
+            if v[2]:
+                for ref in ("", "https://l.instagram.com/"):                    # profil bağlantısı eskisi gibi
+                    self.assertIn(f"?ct={v[5]}&mt=8", self._ac(ad, ref=ref)[0], ad)
+            if v[3]:
+                self.assertTrue(self._ac(ad, ua="Android")[0].endswith(f"utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3D{v[5]}"), ad)
+                self.assertIn("details?id=" + v[3] + "&referrer=utm_source%3Dsoru%26", self._ac(ad, "?r=soru", ua="Android")[0], ad)
+        g, _ = self._ac("kpss", "?r=" + "A%26x%3D1'<b>" + "z" * 60)              # yabancı işaret giremez, Apple sınırı 30
+        import re
+        self.assertRegex(re.search(r"ct=([^&]*)&", g).group(1), r"^[a-z0-9_-]{1,30}$")
+        self.assertTrue(self._ac("kpss", "?r=ozel", ref="https://web.telegram.org/")[1].endswith("r=web.telegram.org"))
 
     def test_kitle_android_masaustu_degismez(self):
         for ad in u.KITLE:
