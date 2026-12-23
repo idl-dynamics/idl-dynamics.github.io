@@ -86,16 +86,5 @@
   </p>
 </div>
 
-<script>
-(function () {
-  // Cihaza göre tek adımda mağazaya; arama botları yönlendirilmez (Rozet sayfasıyla aynı). Yayında olmayan mağazada bağ yok → kalır.
-  var ua = navigator.userAgent || '';
-  if (/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua)) return;
-  var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (!ios && !/android/i.test(ua)) return;
-  var bag = document.getElementById(ios ? 'ios' : 'android');
-  if (bag) location.replace(bag.getAttribute('href'));
-})();
-</script>
 </body>
 </html>

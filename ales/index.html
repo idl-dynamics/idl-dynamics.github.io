@@ -57,6 +57,12 @@
 
   p.not{ color:var(--cok-solgun); font-size:12px; margin-top:26px; line-height:1.6; }
   a.yasal{ color:var(--cok-solgun); }
+
+  .sss{ text-align:left; margin-top:36px; }
+  .sss h2{ font-size:20px; margin:0 0 14px; }
+  .sss h3{ font-size:15px; margin:18px 0 4px; }
+  .sss p{ color:var(--solgun); font-size:14px; line-height:1.55; margin:0; }
+  .sss p.kaynak{ color:var(--cok-solgun); font-size:12px; margin-top:18px; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ALES Sınav Koçu — ALES Hazırlık", "operatingSystem": "iOS, Android", "applicationCategory": "EducationalApplication", "inLanguage": "tr", "description": "ALES'e hazırlık: sayısal ve sözel bölümler için ÖSYM biçiminde özgün sorular, adım adım çözüm ve denemeler.", "url": "https://idldynamics.com/ales/", "publisher": {"@type": "Organization", "name": "IDL Dynamics", "url": "https://idldynamics.com/"}}</script>
 <meta name="apple-itunes-app" content="app-id=6832862100">
@@ -79,22 +85,28 @@
     <a class="rozet" id="android" href="https://play.google.com/store/apps/details?id=com.idldynamics.ales"><img alt="Google Play&#x27;den alın" src="https://play.google.com/intl/en_us/badges/static/images/badges/tr_badge_web_generic.png"></a>
   </div>
 
+  <section class="sss" aria-labelledby="sss">
+    <h2 id="sss">ALES 2027: sık sorulanlar</h2>
+    <h3>ALES 2027 ne zaman?</h3>
+    <p>2027'de üç ALES var: ALES/1 18 Nisan, ALES/2 11 Temmuz, ALES/3 28 Kasım.</p>
+    <h3>ALES 2027 başvuruları ne zaman?</h3>
+    <p>ALES/1 için 24 Şubat-4 Mart, ALES/2 için 25 Mayıs-2 Haziran, ALES/3 için 12-20 Ekim 2027. Geç başvuru günleri sırasıyla 17 Mart, 9 Haziran ve 27 Ekim.</p>
+    <h3>ALES'te kaç soru var, süre ne kadar?</h3>
+    <p>50 sayısal ve 50 sözel olmak üzere 100 soru var; süre 150 dakika.</p>
+    <h3>Yanlış cevap doğruyu götürür mü?</h3>
+    <p>Evet. Her testte yanlış sayısının dörtte biri doğru sayısından çıkarılır. Örneğin 30 doğru ve 8 yanlış, 28 net eder.</p>
+    <h3>ALES puanı kaç yıl geçerli?</h3>
+    <p>Sonuçların açıklandığı tarihten itibaren 5 yıl.</p>
+    <h3>Sayısal, sözel ve eşit ağırlık puanı nasıl farklılaşır?</h3>
+    <p>Sayısal puanda sayısal testin ağırlığı 0,75, sözel testin 0,25'tir. Sözel puanda bu oranlar tersine döner. Eşit ağırlıkta iki testin ağırlığı da 0,50'dir.</p>
+    <p class="kaynak">Tarihler: <a class="yasal" href="https://osym.gov.tr/Sayfa/SinavTakvimi">ÖSYM 2027 sınav takvimi</a> (23.12.2026'da okundu). Soru sayısı, süre ve puan kuralları: <a class="yasal" href="https://dokuman.osym.gov.tr/web/2026/7/basvuru-kilavuzu-s8si6u-30101118.pdf">2026-ALES Kılavuzu</a>; 2027 kılavuzu henüz yayımlanmadı, kurallar değişebilir. <a class="yasal" href="/ales-2027-kac-gun-kaldi/">ALES 2027'ye kaç gün kaldı?</a></p>
+  </section>
+
   <p class="not">ALES Sınav Koçu bağımsız bir çalışma uygulamasıdır; ÖSYM veya herhangi bir kamu kurumu ile bağlantılı değildir.<br>
     <a class="yasal" href="https://idldynamics.com/ales-privacy.html">Gizlilik</a> ·
     <a class="yasal" href="https://idldynamics.com/account-deletion-ales.html">Veri silme</a>
   </p>
 </div>
 
-<script>
-(function () {
-  // Cihaza göre tek adımda mağazaya; arama botları yönlendirilmez (Rozet sayfasıyla aynı). Yayında olmayan mağazada bağ yok → kalır.
-  var ua = navigator.userAgent || '';
-  if (/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua)) return;
-  var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (!ios && !/android/i.test(ua)) return;
-  var bag = document.getElementById(ios ? 'ios' : 'android');
-  if (bag) location.replace(bag.getAttribute('href'));
-})();
-</script>
 </body>
 </html>

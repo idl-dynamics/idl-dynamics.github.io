@@ -57,6 +57,12 @@
 
   p.not{ color:var(--cok-solgun); font-size:12px; margin-top:26px; line-height:1.6; }
   a.yasal{ color:var(--cok-solgun); }
+
+  .sss{ text-align:left; margin-top:36px; }
+  .sss h2{ font-size:20px; margin:0 0 14px; }
+  .sss h3{ font-size:15px; margin:18px 0 4px; }
+  .sss p{ color:var(--solgun); font-size:14px; line-height:1.55; margin:0; }
+  .sss p.kaynak{ color:var(--cok-solgun); font-size:12px; margin-top:18px; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "KPSS Sınav Koçu — KPSS Hazırlık", "operatingSystem": "iOS, Android", "applicationCategory": "EducationalApplication", "inLanguage": "tr", "description": "KPSS'ye hazırlık: ÖSYM biçiminde özgün sorular, her soruda adım adım çözüm, yanlışının nedeni, ikiz soru ve denemeler. Reklamsız, internetsiz çalışır.", "url": "https://idldynamics.com/kpss/", "publisher": {"@type": "Organization", "name": "IDL Dynamics", "url": "https://idldynamics.com/"}}</script>
 <meta name="apple-itunes-app" content="app-id=6829633900">
@@ -80,6 +86,21 @@
     <a class="rozet" id="android" href="https://play.google.com/store/apps/details?id=com.idldynamics.kpss"><img alt="Google Play&#x27;den alın" src="https://play.google.com/intl/en_us/badges/static/images/badges/tr_badge_web_generic.png"></a>
   </div>
 
+  <section class="sss" aria-labelledby="sss">
+    <h2 id="sss">KPSS 2027: sık sorulanlar</h2>
+    <h3>KPSS 2027 ne zaman?</h3>
+    <p>ÖSYM'nin 2027 takviminde yalnız KPSS A Grubu var. Genel Yetenek-Genel Kültür sınavı 12 Eylül 2027'de, Alan Bilgisi sınavları 18 ve 19 Eylül 2027'de yapılacak. Sonuçlar 13 Ekim 2027'de açıklanacak.</p>
+    <h3>KPSS 2027 başvuruları ne zaman?</h3>
+    <p>Başvurular 8-19 Temmuz 2027 arasında alınacak. Geç başvuru 28-29 Temmuz 2027'de.</p>
+    <h3>Genel Yetenek-Genel Kültür sınavında kaç soru var, süre ne kadar?</h3>
+    <p>60 Genel Yetenek ve 60 Genel Kültür olmak üzere 120 soru var; süre 130 dakika. Alan Bilgisi testlerinde test başına 40 soru bulunur.</p>
+    <h3>Yanlış cevap doğruyu götürür mü?</h3>
+    <p>Evet. Her testte yanlış sayısının dörtte biri doğru sayısından çıkarılır. Örneğin 40 doğru ve 12 yanlış, 37 net eder.</p>
+    <h3>KPSS sonucu kaç yıl geçerli?</h3>
+    <p>Sonuçların açıklanmasından itibaren iki yıl. Bu sürede yeni sınav yapılamazsa bir sonraki sınavın sonucu açıklanana kadar geçerliliği sürer.</p>
+    <p class="kaynak">Tarihler: <a class="yasal" href="https://osym.gov.tr/Sayfa/SinavTakvimi">ÖSYM 2027 sınav takvimi</a> (23.12.2026'da okundu). Soru sayısı, süre ve puan kuralları: <a class="yasal" href="https://dokuman.osym.gov.tr/pdfdokuman/2026/KPSS/LISANS/kilavuz_Ld01072026.pdf">2026-KPSS Lisans Kılavuzu</a>; 2027 kılavuzu henüz yayımlanmadı, kurallar değişebilir. <a class="yasal" href="/kpss-2027-kac-gun-kaldi/">KPSS 2027'ye kaç gün kaldı?</a></p>
+  </section>
+
   <p class="not">KPSS Sınav Koçu bağımsız bir çalışma uygulamasıdır; ÖSYM veya herhangi bir kamu kurumu ile bağlantılı değildir.<br>
     <a class="yasal" href="https://idldynamics.com/kpss-privacy.html">Gizlilik</a> ·
     <a class="yasal" href="https://idldynamics.com/kpss-terms.html">Kullanım Koşulları</a> ·
@@ -87,16 +108,5 @@
   </p>
 </div>
 
-<script>
-(function () {
-  // Cihaza göre tek adımda mağazaya; arama botları yönlendirilmez (Rozet sayfasıyla aynı). Yayında olmayan mağazada bağ yok → kalır.
-  var ua = navigator.userAgent || '';
-  if (/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua)) return;
-  var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (!ios && !/android/i.test(ua)) return;
-  var bag = document.getElementById(ios ? 'ios' : 'android');
-  if (bag) location.replace(bag.getAttribute('href'));
-})();
-</script>
 </body>
 </html>

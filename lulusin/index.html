@@ -90,20 +90,5 @@
   </p>
 </div>
 
-<script>
-(function () {
-  // Cihaza göre TEK ADIMDA mağazaya (location.replace: geçmişe kayıt bırakmaz).
-  // 14.11: arama motoru botları YÖNLENDİRİLMEZ — Googlebot Smartphone Android kimliğiyle gelir; yönlenirse sayfa
-  // "Play'e yönlendirme" sayılır ve aramada çıkmaz (mobil öncelikli dizinleme).
-  var ua = navigator.userAgent || '';
-  if (/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua)) return;
-  var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var android = /android/i.test(ua);
-  if (!ios && !android) return;
-  var bag = document.getElementById(ios ? 'ios' : 'android');
-  var hedef = bag && bag.getAttribute('href');
-  if (hedef) location.replace(hedef);
-})();
-</script>
 </body>
 </html>

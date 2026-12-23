@@ -57,6 +57,12 @@
 
   p.not{ color:var(--cok-solgun); font-size:12px; margin-top:26px; line-height:1.6; }
   a.yasal{ color:var(--cok-solgun); }
+
+  .sss{ text-align:left; margin-top:36px; }
+  .sss h2{ font-size:20px; margin:0 0 14px; }
+  .sss h3{ font-size:15px; margin:18px 0 4px; }
+  .sss p{ color:var(--solgun); font-size:14px; line-height:1.55; margin:0; }
+  .sss p.kaynak{ color:var(--cok-solgun); font-size:12px; margin-top:18px; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DGS Sınav Koçu — Dikey Geçiş Sınavı Hazırlık", "operatingSystem": "iOS, Android", "applicationCategory": "EducationalApplication", "inLanguage": "tr", "description": "DGS'ye hazırlık: sayısal ve sözel bölümler için ÖSYM biçiminde özgün sorular, adım adım çözüm ve denemeler.", "url": "https://idldynamics.com/dgs/", "publisher": {"@type": "Organization", "name": "IDL Dynamics", "url": "https://idldynamics.com/"}}</script>
 <meta name="apple-itunes-app" content="app-id=6835034959">
@@ -79,22 +85,28 @@
     <a class="rozet" id="android" href="https://play.google.com/store/apps/details?id=com.idldynamics.dgs"><img alt="Google Play&#x27;den alın" src="https://play.google.com/intl/en_us/badges/static/images/badges/tr_badge_web_generic.png"></a>
   </div>
 
+  <section class="sss" aria-labelledby="sss">
+    <h2 id="sss">DGS 2027: sık sorulanlar</h2>
+    <h3>DGS 2027 ne zaman?</h3>
+    <p>DGS 18 Temmuz 2027'de yapılacak. Sonuçlar 12 Ağustos 2027'de açıklanacak.</p>
+    <h3>DGS 2027 başvuruları ne zaman?</h3>
+    <p>Başvurular 26 Mayıs-3 Haziran 2027 arasında alınacak. Geç başvuru günü 15 Haziran 2027.</p>
+    <h3>DGS'de kaç soru var, süre ne kadar?</h3>
+    <p>50 sayısal ve 50 sözel olmak üzere 100 soru var; süre 135 dakika.</p>
+    <h3>Yanlış cevap doğruyu götürür mü?</h3>
+    <p>Evet. Her bölümde yanlış sayısının dörtte biri doğru sayısından çıkarılır. DGS puanının hesaplanması için her iki bölümde de en az 1 ham puan gerekir.</p>
+    <h3>DGS puanı kaç yıl geçerli?</h3>
+    <p>Yalnız o yılın yerleştirmesinde kullanılır; sonraki yıla devretmez.</p>
+    <h3>Ön lisans not ortalaması puanı etkiler mi?</h3>
+    <p>Evet. Ön lisans başarı puanın, sayısal ve sözel standart puanlarınla birlikte katsayılarla çarpılıp DGS puanına eklenir.</p>
+    <p class="kaynak">Tarihler: <a class="yasal" href="https://osym.gov.tr/Sayfa/SinavTakvimi">ÖSYM 2027 sınav takvimi</a> (23.12.2026'da okundu). Soru sayısı, süre ve puan kuralları: <a class="yasal" href="https://dokuman.osym.gov.tr/pdfdokuman/2026/DGS/kilavuz_dgsd15052026.pdf">2026-DGS Kılavuzu</a>; 2027 kılavuzu henüz yayımlanmadı, kurallar değişebilir. <a class="yasal" href="/dgs-2027-kac-gun-kaldi/">DGS 2027'ye kaç gün kaldı?</a></p>
+  </section>
+
   <p class="not">DGS Sınav Koçu bağımsız bir çalışma uygulamasıdır; ÖSYM veya herhangi bir kamu kurumu ile bağlantılı değildir.<br>
     <a class="yasal" href="https://idldynamics.com/dgs-privacy.html">Gizlilik</a> ·
     <a class="yasal" href="https://idldynamics.com/account-deletion-dgs.html">Veri silme</a>
   </p>
 </div>
 
-<script>
-(function () {
-  // Cihaza göre tek adımda mağazaya; arama botları yönlendirilmez (Rozet sayfasıyla aynı). Yayında olmayan mağazada bağ yok → kalır.
-  var ua = navigator.userAgent || '';
-  if (/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua)) return;
-  var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (!ios && !/android/i.test(ua)) return;
-  var bag = document.getElementById(ios ? 'ios' : 'android');
-  if (bag) location.replace(bag.getAttribute('href'));
-})();
-</script>
 </body>
 </html>

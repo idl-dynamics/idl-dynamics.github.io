@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Tanıtım sayfaları (idldynamics.com/<ad>/): go bağlantılarının masaüstü hedefi. 15.12 kurucu: LGS/YKS/YDS/Approva eksikti,
 KPSS/ALES/DGS mağazada yayında olduğu hâlde «yakında» yazıyordu.
-Mağaza durumu TEK YERDE: go/uret.py GO sözlüğü (adres None = o mağazada yayında değil → rozet pasif, yönlendirme yok).
+Mağaza durumu TEK YERDE: go/uret.py GO sözlüğü (adres None = o mağazada yayında değil → rozet pasif).
+Telefonu mağazaya OTOMATİK YÖNLENDİRME YOK (HD-1017): sayfa insana ve arama botuna aynı içeriği gösterir; tek adım mağaza = go/<ad>/.
 Yayın günü: go/uret.py'de None'ı doldur → python3 go/uret.py && python3 go/uret_tanitim.py → commit.
 Biçim (CSS) ales/index.html'in <style> bloğundan alınır; kpss/ales/dgs gövde metnine dokunulmaz, yalnız rozet bölümü yenilenir."""
 import html
@@ -43,19 +44,6 @@ YAZI = {"tr": dict(apple="App Store'dan indirin", play="Google Play'den alın", 
                    iki="Çok yakında App Store ve Google Play'de.", a="Çok yakında App Store'da.", p="Çok yakında Google Play'de.", gizlilik="Gizlilik", sil="Veri silme", kosul="Kullanım Koşulları"),
         "en": dict(apple="Download on the App Store", play="Get it on Google Play", ay="en-us", py="en_badge_web_generic.png", yok="coming soon",
                    iki="Coming soon.", a="Coming soon to the App Store.", p="Coming soon to Google Play.", gizlilik="Privacy", sil="Delete data", kosul="Terms")}
-BETIK = """
-<script>
-(function () {
-  // Cihaza göre tek adımda mağazaya; arama botları yönlendirilmez (Rozet sayfasıyla aynı). Yayında olmayan mağazada bağ yok → kalır.
-  var ua = navigator.userAgent || '';
-  if (/bot|crawl|spider|slurp|lighthouse|preview/i.test(ua)) return;
-  var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (!ios && !/android/i.test(ua)) return;
-  var bag = document.getElementById(ios ? 'ios' : 'android');
-  if (bag) location.replace(bag.getAttribute('href'));
-})();
-</script>
-"""
 
 
 def rozetler(ios, paket, dil, apple_var=True):
@@ -115,16 +103,17 @@ def yeni_sayfa(ad, v, ios, paket, stil, kosul_var):
 {baglar}
   </p>
 </div>
-{BETIK}</body>
+
+</body>
 </html>
 """
 
 
 def rozet_yenile(s, ios, paket):
-    """Saf: mevcut sayfada yalnız rozet bölümü + yönlendirme betiği (yinelenince aynı sonuç)."""
+    """Saf: mevcut sayfada yalnız rozet bölümü (yinelenince aynı sonuç)."""
     s, n = re.subn(r'(?:  <!-- Mağazada yayında değil.*?-->\n)?  <div class="rozetler">.*?\n  </div>\n', lambda _: rozetler(ios, paket, "tr"), s, count=1, flags=re.S)
     assert n == 1, "rozet bölümü bulunamadı"
-    return s if "getElementById(ios" in s else s.replace("</body>", BETIK + "</body>", 1)
+    return s
 
 
 def main():
@@ -132,6 +121,7 @@ def main():
     u = importlib.util.module_from_spec(sp)
     sp.loader.exec_module(u)
     stil = re.search(r"<style>.*?</style>", (KOK / "ales" / "index.html").read_text(encoding="utf-8"), re.S)[0]
+    stil = re.sub(r"\n\s*\.sss.*", "", stil)  # soru-cevap biçimi yalnız elle yazılmış sayfalarda
     for ad in MEVCUT:
         f = KOK / ad / "index.html"
         f.write_text(rozet_yenile(f.read_text(encoding="utf-8"), u.GO[ad][2], u.GO[ad][3]), encoding="utf-8")
