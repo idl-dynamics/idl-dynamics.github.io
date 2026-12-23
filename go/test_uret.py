@@ -24,7 +24,7 @@ class T(unittest.TestCase):
         h = {ad: (Y / ad / "index.html").read_text(encoding="utf-8") for ad in ("kpss", "ales", "dgs", "lgs", "yks", "yds", "approva")}
         for ad in ("kpss", "ales", "dgs", "yks"):  # 22.12: YKS iki mağazada yayında (iTunes lookup + Play 200 ölçüldü)
             self.assertIn("apps.apple.com/app/id", h[ad]); self.assertIn(f"id=com.idldynamics.{ad}&", h[ad])
-        self.assertIn("apps.apple.com/app/id6840905414", h["yds"]); self.assertNotIn("store/apps/details", h["yds"])  # YDS: yalnız App Store
+        self.assertIn("apps.apple.com/app/id6840905414", h["yds"]); self.assertIn("details?id=com.idldynamics.yds", h["yds"])  # YDS: 23.12 ölçümü, Play'de yayında
         self.assertIn("id=com.idldynamics.lgs&", h["lgs"]); self.assertNotIn("apps.apple.com", h["lgs"])
         for ad in ("approva",):
             self.assertNotIn("apps.apple.com", h[ad]); self.assertNotIn("store/apps/details", h[ad])
