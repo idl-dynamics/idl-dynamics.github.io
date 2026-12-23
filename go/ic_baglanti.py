@@ -46,6 +46,12 @@ def isle(yol, s, ad, ios):
     """Saf: tek sayfanın yeni hâli."""
     et, geri = SINAV[ad], f"/{ad}-2027-kac-gun-kaldi/"
     sayim, ornek = f'<a href="{geri}">{et} 2027 kaç gün kaldı?</a>', f'<a href="/soru/{ad}/">{et} çözümlü örnek sorular</a>'
+    if (KOK / f"{ad}-deneme-pdf" / "index.html").exists():
+        ornek += f' · <a href="/{ad}-deneme-pdf/">Ücretsiz {et} denemesi (PDF)</a>'
+        if yol == f"{ad}-deneme-pdf/index.html":
+            s = blok(s, f'<p>{sayim} · <a href="/soru/{ad}/">{et} çözümlü örnek sorular</a></p>', "</main>")
+        elif yol == f"soru/{ad}/index.html":
+            sayim += f' · <a href="/{ad}-deneme-pdf/">Ücretsiz {et} denemesi (PDF)</a>'
     if yol.startswith("soru/"):
         s = re.sub(rf"""(href=["'])/go/{ad}/(["'])""", rf"\1/go/{ad}/?r=soru\2", s)
         s = blok(s, f"<p>{sayim}</p>", "<footer>")
@@ -55,7 +61,8 @@ def isle(yol, s, ad, ios):
 
 
 def sayfalar(ad):
-    return [KOK / ad / "index.html", KOK / f"{ad}-2027-kac-gun-kaldi" / "index.html", *sorted((KOK / "soru" / ad).rglob("*.html"))]
+    pdf = KOK / f"{ad}-deneme-pdf" / "index.html"
+    return [*([pdf] if pdf.exists() else []), KOK / ad / "index.html", KOK / f"{ad}-2027-kac-gun-kaldi" / "index.html", *sorted((KOK / "soru" / ad).rglob("*.html"))]
 
 
 def main(argv=None):
