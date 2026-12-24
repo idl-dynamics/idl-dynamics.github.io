@@ -25,6 +25,22 @@ class IcBaglanti(unittest.TestCase):
                     p = I.KOK / h.lstrip("/")
                     self.assertTrue((p / "index.html").exists() if h.endswith("/") else p.exists(), f"{f}: {h}")
 
+    def test_sonraki_soru_hepsini_dolasir(self):
+        """Her sınavda «Sonraki soru» zinciri bütün soruları tek turda gezer; hiçbir soru çıkmaz sokak değil."""
+        for ad in I.SINAV:
+            sorular = {f.relative_to(I.KOK).as_posix() for f in (I.KOK / "soru" / ad).rglob("q*.html")}
+            self.assertGreater(len(sorular), 1, ad)
+            y = ilk = min(sorular)
+            gezilen = set()
+            while y not in gezilen:
+                gezilen.add(y)
+                s = (I.KOK / y).read_text(encoding="utf-8")
+                self.assertEqual(s.count('src="/soru/coz.js"'), 1, y)
+                m = re.search(r'href="/([^"]*)"><b>Sonraki soru', s)
+                self.assertTrue(m, f"{y}: sonraki soru yok")
+                y = m[1]
+            self.assertEqual((y, gezilen), (ilk, sorular), ad)
+
     def test_yayinda_olmayana_band_yok(self):
         s = I.band('<head><meta name="apple-itunes-app" content="app-id=1">\n</head>', None)
         self.assertNotIn("apple-itunes-app", s)
