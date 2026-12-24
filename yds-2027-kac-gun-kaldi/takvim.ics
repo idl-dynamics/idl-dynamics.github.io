@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IDL Dynamics//Sinav Takvimi//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:yds-2027-1@idldynamics.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:YDS/1 sınavı
+DESCRIPTION:Resmî duyuru değildir\; kesin tarih ve saat için ÖSYM sites
+ ine bakın: osym.gov.tr
+URL:https://idldynamics.com/yds-2027-kac-gun-kaldi/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:yds-2027-2@idldynamics.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271121
+DTEND;VALUE=DATE:20271122
+SUMMARY:YDS/2 sınavı
+DESCRIPTION:Resmî duyuru değildir\; kesin tarih ve saat için ÖSYM sites
+ ine bakın: osym.gov.tr
+URL:https://idldynamics.com/yds-2027-kac-gun-kaldi/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

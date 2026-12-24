@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IDL Dynamics//Sinav Takvimi//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:lgs-2027-1@idldynamics.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:LGS sınavı
+DESCRIPTION:Resmî duyuru değildir\; kesin tarih ve saat için MEB sitesin
+ e bakın: meb.gov.tr
+URL:https://idldynamics.com/lgs-2027-kac-gun-kaldi/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

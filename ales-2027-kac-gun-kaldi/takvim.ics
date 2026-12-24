@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IDL Dynamics//Sinav Takvimi//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ales-2027-1@idldynamics.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:ALES/1 sınavı
+DESCRIPTION:Resmî duyuru değildir\; kesin tarih ve saat için ÖSYM sites
+ ine bakın: osym.gov.tr
+URL:https://idldynamics.com/ales-2027-kac-gun-kaldi/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ales-2027-2@idldynamics.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270711
+DTEND;VALUE=DATE:20270712
+SUMMARY:ALES/2 sınavı
+DESCRIPTION:Resmî duyuru değildir\; kesin tarih ve saat için ÖSYM sites
+ ine bakın: osym.gov.tr
+URL:https://idldynamics.com/ales-2027-kac-gun-kaldi/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:ales-2027-3@idldynamics.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20271128
+DTEND;VALUE=DATE:20271129
+SUMMARY:ALES/3 sınavı
+DESCRIPTION:Resmî duyuru değildir\; kesin tarih ve saat için ÖSYM sites
+ ine bakın: osym.gov.tr
+URL:https://idldynamics.com/ales-2027-kac-gun-kaldi/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

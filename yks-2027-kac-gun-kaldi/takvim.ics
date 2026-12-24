@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IDL Dynamics//Sinav Takvimi//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:yks-2027-1@idldynamics.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:YKS (TYT günü) sınavı
+DESCRIPTION:Resmî duyuru değildir\; kesin tarih ve saat için ÖSYM sites
+ ine bakın: osym.gov.tr
+URL:https://idldynamics.com/yks-2027-kac-gun-kaldi/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

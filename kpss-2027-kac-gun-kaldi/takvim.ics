@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IDL Dynamics//Sinav Takvimi//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:kpss_lisans-2027-1@idldynamics.com
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270912
+DTEND;VALUE=DATE:20270913
+SUMMARY:KPSS Lisans (GY-GK) sınavı
+DESCRIPTION:Resmî duyuru değildir\; kesin tarih ve saat için ÖSYM sites
+ ine bakın: osym.gov.tr
+URL:https://idldynamics.com/kpss-2027-kac-gun-kaldi/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
