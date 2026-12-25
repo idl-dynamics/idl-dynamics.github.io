@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Uygulama sayfaları (Gradika, Eda): diller aynı içerikte mi, uygulamadaki adlarla uyuyor mu, dosyalar üretilmiş mi."""
+"""Uygulama sayfaları (Gradika, Eda, Ebato): diller aynı içerikte mi, uygulamadaki adlarla uyuyor mu, dosyalar üretilmiş mi."""
 import re
 import unittest
 
+import ebato
 import eda
 import gradika
 import uygulama_sayfa as S
@@ -11,6 +12,8 @@ APPS = S.KOK.parent / "applications"
 
 
 class Ortak:
+    BAGLANTI = ["ekran/ayarlar.dart"]   # adreslerin yazdığı dosya
+
     def test_diller_es(self):
         t = self.U.METIN["tr"]
         for dil, m in self.U.METIN.items():
@@ -49,7 +52,7 @@ class Ortak:
             self.assertEqual(m["kosullar"], ad("kosullar")[i])
             for dugme in self.DUGMELER:
                 self.assertIn(ad(dugme)[i], str(m["p"]) + str(m["ozellik"]), f"{dil} {dugme}")
-        ayar = (lib / "ekran/ayarlar.dart").read_text()
+        ayar = "".join((lib / f).read_text() for f in self.BAGLANTI)
         self.assertIn(f"{S.ALAN}/{self.U.KOD}", ayar)
         self.assertIn(S.POSTA, ayar)
 
@@ -68,6 +71,23 @@ class Eda(Ortak, unittest.TestCase):
             self.skipTest("uygulama kaynağı yok")
         for f in ("defter.dart", "depo.dart"):
             self.assertIsNone(re.search(r"dogum|dusum|BorcGirdisi", (kok / f).read_text(), re.I), f)
+
+
+class Ebato(Ortak, unittest.TestCase):
+    U, KLASOR, BAGLANTI = ebato, "foto_olcu", ["baglanti.dart"]
+    DUGMELER = ["ayarlar", "yedekAl", "yedekYukle", "silinenler", "cek", "pdfGonder"]
+
+    def test_soylenen_davranis_kodda(self):
+        """Sayfa «30 gün», «3 iş», «buluta girmez», «internet yok» diyor; dördü de kodda durmalı."""
+        kok = APPS / "foto_olcu"
+        if not kok.exists():
+            self.skipTest("uygulama kaynağı yok")
+        oku = lambda y: (kok / y).read_text()
+        self.assertIn("silinenSaklama = Duration(days: 30)", oku("paketler/is_defteri/lib/src/depo.dart"))
+        self.assertRegex("".join(p.read_text() for p in (kok / "paketler/is_defteri/lib").rglob("*.dart")), r"int ucretsizIs = 3;")
+        self.assertIn("isExcludedFromBackup = true", oku("uygulama/ios/Runner/AppDelegate.swift"))
+        self.assertIn('<exclude domain="root"', oku("uygulama/android/app/src/main/res/xml/veri_tasima.xml"))
+        self.assertRegex(oku("uygulama/android/app/src/main/AndroidManifest.xml"), r'INTERNET" tools:node="remove"')
 
 
 if __name__ == "__main__":
