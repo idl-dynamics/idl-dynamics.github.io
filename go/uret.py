@@ -8,6 +8,7 @@ from pathlib import Path
 import html
 import json
 import os
+import re
 
 D = Path(__file__).resolve().parent
 # ad: (başlık, dil, ios, android paketi|None, masaüstü, kaynak, "yakında" notu)
@@ -62,6 +63,25 @@ def apple_adres(ios: str, kaynak: str, pt: str = PT) -> str:
     return ios + "?" + (f"pt={pt}&" if pt else "") + f"ct={kaynak}&mt=8"
 
 
+ONIZLEME = {"yoklama": "attendance", "wordbase-tr": "wordbase", "wordbase-fi": "wordbase"}  # görseli başka adla duran bağlantılar
+
+
+def onizleme(ad: str, baslik: str, dil: str, masa: str, kok: Path = D.parent) -> str:
+    """HD-1120: uygulamalardaki «Uygulamayı paylaş» bu adresi gönderir; WhatsApp/Telegram betik çalıştırmaz, kartı buradan okur.
+    Açıklama tanıtım sayfasından, yalnız dili aynıysa alınır (ikinci bir metin kopyası tutulmaz). Görsel yoksa görselsiz."""
+    etiket = [("og:type", "website"), ("og:title", baslik), ("og:url", f"https://idldynamics.com/go/{ad}/")]
+    tanitim = kok / masa.split("?")[0].strip("/") / "index.html"
+    t = tanitim.read_text(encoding="utf-8") if tanitim.exists() else ""
+    ozet = re.search(r'<meta name="description" content="([^"]*)"', t)
+    if ozet and re.search(rf'<html[^>]*\blang="{dil}"', t):
+        etiket.append(("og:description", html.unescape(ozet.group(1))))
+    gorsel = ONIZLEME.get(ad, ad)
+    if (kok / "paylasim" / f"{gorsel}.jpg").exists():
+        etiket += [("og:image", f"https://idldynamics.com/paylasim/{gorsel}.jpg"), ("og:image:width", "1200"), ("og:image:height", "675")]
+    return ("".join(f'<meta property="{k}" content="{html.escape(v)}">' for k, v in etiket)
+            + '<meta name="twitter:card" content="summary_large_image">')
+
+
 for ad, (baslik, dil, ios, paket, masa, kaynak, yakinda) in GO.items():
     play = (f"https://play.google.com/store/apps/details?id={paket}&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3D{kaynak}"
             if paket else "")
@@ -73,6 +93,7 @@ for ad, (baslik, dil, ios, paket, masa, kaynak, yakinda) in GO.items():
     sayfa = f"""<!doctype html>
 <html lang="{dil}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>{html.escape(baslik)}</title>
+{onizleme(ad, baslik, dil, masa)}
 <style>body{{margin:0;min-height:100svh;display:grid;place-items:center;font:16px/1.5 system-ui,sans-serif;background:#0f1220;color:#eef}}
 main{{text-align:center;padding:24px}}a{{display:block;margin:10px auto;padding:12px 20px;max-width:240px;border-radius:12px;background:#4b5cff;color:#fff;text-decoration:none;font-weight:600}}</style>
 </head><body><main><h1>{html.escape(baslik)}</h1><p>{y[0]}</p>{dugme}{not_}</main>

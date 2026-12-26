@@ -6,6 +6,19 @@ s = importlib.util.spec_from_file_location("uret", Y / "uret.py"); u = importlib
 
 
 class T(unittest.TestCase):
+    def test_paylasim_onizlemesi(self):
+        """HD-1120: paylaşılan go adresi başlık ve depoda duran bir görselle görünür; sayfa yine aranmaz."""
+        import re
+        for ad, d in u.GO.items():
+            s = (Y / ad / "index.html").read_text(encoding="utf-8")
+            self.assertIn('content="noindex"', s, ad)
+            self.assertEqual(s.count('property="og:title"'), 1, ad)
+            g = re.search(r'property="og:image" content="https://idldynamics\.com/([^"]+)"', s)
+            if ad != "approva":  # Approva'nın paylaşım görseli yok
+                self.assertTrue(g and (Y.parent / g.group(1)).exists(), ad)
+        for ad in ("kpss", "ales", "dgs", "lgs", "yks", "yds", "rozet", "sinavkocu"):
+            self.assertIn('property="og:description"', (Y / ad / "index.html").read_text(encoding="utf-8"), ad)
+
     def test_apple_kampanya(self):
         a = "https://apps.apple.com/app/id1"
         self.assertEqual(u.apple_adres(a, "ig_rozet", ""), a + "?ct=ig_rozet&mt=8")
