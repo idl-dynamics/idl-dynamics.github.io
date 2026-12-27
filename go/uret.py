@@ -34,14 +34,15 @@ GO = {
 # KİTLE SAYFALARI (K: magaza_buyume SIRA 27, 16.12): App Store özel ürün sayfaları (ppid). Gönderi adresi go/<ad>/?k=<kitle>;
 # k yoksa ya da tanınmıyorsa varsayılan kitle (bitiş günü geçtiyse normal sayfa) açılır. Yalnız iPhone/iPad; Android ve masaüstü değişmez.
 # ad: (varsayılan kitle|"", son gün HARİÇ "YYYY-AA-GG"|"", {kitle: ppid}) — ppid listesi: sirket/magaza_buyume/sosyal_cpp_oku.py
+# ppid boş ("") → o kitleye normal mağaza sayfası (Yoklama ders daveti öğrenciye gider: ?k=ogrenci&r=davet).
 KITLE = {
     "sinavkocu": ("final", "2027-01-18", {"final": "74fbd5a9-9023-428a-8796-d7162d8cbcfa", "vize": "f5538d4b-25d1-4cc0-9661-5f4a821c6534", "auzef": "40716792-749d-4923-80c8-fd5a1bb919e9", "aof": "1548e08b-1dea-4a05-a29b-0cbd1aeb078d", "ataaof": "72f89045-3a8f-4119-8b2e-f82704cbda9e"}),
     "lulusin": ("uas", "2027-01-22", {"uas": "eff0545c-8a7c-48bb-9368-72b616ff1167", "soal": "db2331f4-aeab-4cd2-8830-47b1d06acc11", "bmp": "7c3d9810-46f2-4691-87d6-6c2431f95449"}),
     "wordbase": ("oyun", "", {"oyun": "9ec665e3-4b68-477c-bcb5-b1e0f15690cb"}),
     "wordbase-tr": ("oyun", "", {"oyun": "2afa8c49-a34f-4fc4-9954-4802e81146b0"}),
     "wordbase-fi": ("oyun", "", {"oyun": "99db6c7d-c3c1-4595-8f3f-5d8dc816b272"}),
-    "attendance": ("egitmen", "", {"egitmen": "39628be2-ed20-44a1-b930-548e240bfb61"}),
-    "yoklama": ("egitmen", "", {"egitmen": "6abe5fdf-5371-41fd-9f6f-fe15fe3422b2"}),
+    "attendance": ("egitmen", "", {"egitmen": "39628be2-ed20-44a1-b930-548e240bfb61", "ogrenci": ""}),
+    "yoklama": ("egitmen", "", {"egitmen": "6abe5fdf-5371-41fd-9f6f-fe15fe3422b2", "ogrenci": ""}),
     "rozet": ("deneme", "2026-12-28", {"deneme": "3e5ebb02-a9d8-4d46-94ac-93b899ee4901", "temel": "c6ebaac2-0965-4e08-9ee0-86cb023278e9", "silahli": "bf2eacbc-6500-41c5-944f-52ffddbadcc8", "yenileme": "eb728c00-39ee-4ac0-8f57-f2a61da29b10", "silah": "12c4dd63-ee7a-4e2d-b11d-aba03268bff4"}),
     "kpss": ("gygk", "", {"gygk": "242c0ba6-51f5-40b3-8004-785982460cc8", "lisans": "62f59ae1-486d-42aa-8c2d-58730270b729", "onlisans": "d98d28f8-cf32-4589-8169-2892bd00a77d", "ortaogretim": "e8249eaa-5e22-480e-8c72-aacbcc85b3ec", "deneme": "bb14e9e0-0fdf-4c49-9a84-83cbfff36c45", "guncel": "623dc539-efda-4c57-b4fe-d31ece1f1a04"}),
     "ales": ("", "", {"sayisal": "e3e6d698-6a22-49fa-b0b8-e2fb5fa3c777", "sozel": "575a78b1-d9e2-4844-8a55-13bfe57814af", "mantik": "30a97981-290d-4132-b17f-7d8b121580bb", "deneme": "a64273ef-7e73-40b6-a10c-b1f4db10970c"}),
@@ -96,6 +97,7 @@ for ad, (baslik, dil, ios, paket, masa, kaynak, yakinda) in GO.items():
     ios = apple_adres(ios, kaynak)
     kitle = KITLE.get(ad, ("", "", {})) if ios else ("", "", {})
     dugme = (f'<a href="{html.escape(ios)}">{y[1]}</a>' if ios else "") + (f'<a href="{html.escape(play)}">{y[2]}</a>' if play else "")
+    ppidli = "P&&K[P]" if "" in kitle[2].values() else "P"
     not_ = f"<p>{html.escape(yakinda)}</p>" if yakinda else ""
     sayfa = f"""<!doctype html>
 <html lang="{dil}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -125,7 +127,7 @@ if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))fetch(u,{{mode:"no-cors",kee
 (function(){{var ua=navigator.userAgent||"";
 var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 var android=/android/i.test(ua);var play={play!r};
-if(ios&&{ios!r})location.replace(E({ios!r})+(P?"&ppid="+K[P]:""));else if(android&&!{play!r})location.replace({masa!r});else if(android){{if(play)location.replace(E(play));}}else location.replace({masa!r});}})();
+if(ios&&{ios!r})location.replace(E({ios!r})+({ppidli}?"&ppid="+K[P]:""));else if(android&&!{play!r})location.replace({masa!r});else if(android){{if(play)location.replace(E(play));}}else location.replace({masa!r});}})();
 </script></body></html>
 """
     (D / ad).mkdir(exist_ok=True)

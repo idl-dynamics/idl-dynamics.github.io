@@ -56,13 +56,22 @@ class T(unittest.TestCase):
         for ad, (v, b, k) in u.KITLE.items():
             for kk, pp in k.items():
                 g, s = self._ac(ad, f"?k={kk}")
-                self.assertIn(f"&mt=8&ppid={pp}", g); self.assertIn(f"?g={ad}-{kk}&", s)
+                self.assertEqual(g.partition("&mt=8")[2], f"&ppid={pp}" if pp else "", f"{ad}-{kk}"); self.assertIn(f"?g={ad}-{kk}&", s)
                 self.assertLessEqual(len(f"{ad}-{kk}"), 40)   # sosyal/sunucu/tiklama.py GECERLI_AD
             g, s = self._ac(ad)
             self.assertEqual("ppid=" + k[v] in g if v else "ppid" not in g, True, ad); self.assertIn(f"?g={ad}&", s)
             self.assertEqual(g, self._ac(ad, "?k=constructor")[0], ad)   # tanınmayan ek → varsayılan
         self.assertNotIn("ppid", self._ac("rozet", gun="2026-12-28")[0])        # sınav geçince normal sayfa
         self.assertIn("ppid", self._ac("rozet", "?k=temel", gun="2027-03-01")[0])
+
+    def test_ders_daveti_ogrenciye_normal_sayfa(self):
+        """27.12: Yoklama ders daveti öğrenciye gider; iPhone'da öğretmen sayfası (ppid) açılmaz, dokunuş «davet» diye sayılır."""
+        for ad in ("yoklama", "attendance"):
+            g, s = self._ac(ad, "?k=ogrenci&r=davet")
+            self.assertEqual(g, f"https://apps.apple.com/app/id6760389433?ct=davet_{ad}&mt=8")
+            self.assertTrue(s.endswith(f"?g={ad}-ogrenci&r=p%3Adavet"), s)
+            self.assertIn("utm_source%3Ddavet%26", self._ac(ad, "?k=ogrenci&r=davet", ua="Android")[0])
+            self.assertIn("ppid=", self._ac(ad)[0])   # öğretmen gönderileri değişmez
 
     def test_kaynak_magaza_etiketine_gecer(self):
         """24.12: sitedeki soru sayfasından gelen tıklama mağazada Instagram sayılıyor, sayacımızda da kaynağı kayboluyordu."""
