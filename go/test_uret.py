@@ -16,7 +16,7 @@ class T(unittest.TestCase):
             g = re.search(r'property="og:image" content="https://idldynamics\.com/([^"]+)"', s)
             if ad != "approva":  # Approva'nın paylaşım görseli yok
                 self.assertTrue(g and (Y.parent / g.group(1)).exists(), ad)
-        for ad in ("kpss", "ales", "dgs", "lgs", "yks", "yds", "rozet", "sinavkocu"):
+        for ad in ("kpss", "ales", "dgs", "lgs", "yks", "yds", "rozet", "sinavkocu", "yoklama", "attendance", "wordbase", "wordbase-tr", "wordbase-fi"):
             self.assertIn('property="og:description"', (Y / ad / "index.html").read_text(encoding="utf-8"), ad)
 
     def test_apple_kampanya(self):

@@ -65,6 +65,11 @@ def apple_adres(ios: str, kaynak: str, pt: str = PT) -> str:
 
 ONIZLEME = {"yoklama": "attendance", "wordbase-tr": "wordbase", "wordbase-fi": "wordbase"}  # görseli başka adla duran bağlantılar
 
+# Tanıtım sayfası yalnız İngilizce olan bağlantıların kendi dilindeki kart açıklaması (27.12: bu üçü açıklamasız çıkıyordu)
+OZET = {"yoklama": "Öğretmenler ve akademisyenler için yoklama: QR, konum ya da tek dokunuşla alınır, kayıtlar tek yerde durur. Duyuru ve mesajlaşma da içinde.",
+        "wordbase-tr": "WordBase: 22 sözlüklü, çok oyunculu kelime oyunu. Arkadaşlarınla, botlarla ve liglerde oyna. App Store ve Google Play'de ücretsiz.",
+        "wordbase-fi": "WordBase: moninpelattava sanapeli, jossa on 22 sanakirjaa. Pelaa ystäviä ja botteja vastaan sekä liigoissa. Ilmainen App Storessa ja Google Playssa."}
+
 
 def onizleme(ad: str, baslik: str, dil: str, masa: str, kok: Path = D.parent) -> str:
     """HD-1120: uygulamalardaki «Uygulamayı paylaş» bu adresi gönderir; WhatsApp/Telegram betik çalıştırmaz, kartı buradan okur.
@@ -75,6 +80,8 @@ def onizleme(ad: str, baslik: str, dil: str, masa: str, kok: Path = D.parent) ->
     ozet = re.search(r'<meta name="description" content="([^"]*)"', t)
     if ozet and re.search(rf'<html[^>]*\blang="{dil}"', t):
         etiket.append(("og:description", html.unescape(ozet.group(1))))
+    elif ad in OZET:
+        etiket.append(("og:description", OZET[ad]))
     gorsel = ONIZLEME.get(ad, ad)
     if (kok / "paylasim" / f"{gorsel}.jpg").exists():
         etiket += [("og:image", f"https://idldynamics.com/paylasim/{gorsel}.jpg"), ("og:image:width", "1200"), ("og:image:height", "675")]
