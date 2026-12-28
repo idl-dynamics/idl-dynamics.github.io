@@ -9,6 +9,7 @@ import ebato
 import eda
 import gradika
 import loopglow
+import quackpond
 import uygulama_sayfa as S
 
 APPS = next((k / "applications" for k in S.KOK.parents if (k / "applications").is_dir()), S.KOK.parent / "applications")   # ayrı worktree'de de bulunur
@@ -117,6 +118,10 @@ class Loopglow(Ortak, unittest.TestCase):
 
 class Buttonword(Ortak, unittest.TestCase):
     U, KLASOR, DUGMELER = buttonword, "dugme", ["gununHalkasi", "reklamIlgi"]
+
+
+class Quackpond(Ortak, unittest.TestCase):
+    U, KLASOR, DUGMELER = quackpond, "ordek", ["gununGolu", "reklamIlgi"]
 
 
 if __name__ == "__main__":
