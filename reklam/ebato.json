@@ -1,0 +1,20 @@
+{
+  "acik": true,
+  "banner": true,
+  "gecis": true,
+  "gecisGunluk": 3,
+  "gecisAraDakika": 5,
+  "gecisIs": 2,
+  "korumaGun": 1,
+  "tiklamaSiniri": 3,
+  "android": {
+    "uygulama": "2b138ed7d",
+    "banner": "gih5ub0ym1fvkgzn",
+    "gecis": "nx6f135qi0j3hlxn"
+  },
+  "ios": {
+    "uygulama": "2b138b3f5",
+    "banner": "bwtpkdziv6a4tq9s",
+    "gecis": "pot94bluh0waayus"
+  }
+}

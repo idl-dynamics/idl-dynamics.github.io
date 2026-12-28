@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Uygulama sayfaları (Gradika, Eda, Ebato): diller aynı içerikte mi, uygulamadaki adlarla uyuyor mu, dosyalar üretilmiş mi."""
+import json
 import re
 import unittest
 
@@ -8,11 +9,11 @@ import eda
 import gradika
 import uygulama_sayfa as S
 
-APPS = S.KOK.parent / "applications"
+APPS = next((k / "applications" for k in S.KOK.parents if (k / "applications").is_dir()), S.KOK.parent / "applications")   # ayrı worktree'de de bulunur
 
 
 class Ortak:
-    BAGLANTI = ["ekran/ayarlar.dart"]   # adreslerin yazdığı dosya
+    BAGLANTI = ["baglanti.dart"]   # adreslerin yazdığı dosya
 
     def test_diller_es(self):
         t = self.U.METIN["tr"]
@@ -23,6 +24,8 @@ class Ortak:
                 bag = lambda k: [re.findall(r'href="([^"]+)"', str(g)) for _, g in k[b]]
                 self.assertEqual(bag(m), bag(t), f"{dil} {b} bağlantı")
                 self.assertEqual([re.findall(r"\b12\b", str(g)) for _, g in m[b]], [re.findall(r"\b12\b", str(g)) for _, g in t[b]], dil)
+            self.assertEqual(len(re.findall("unity.com/legal", str(m["p"]))), 1, f"{dil}: reklam bölümü yok")
+            self.assertNotRegex(str(m), r"(?<!/)\b(Eda|Ebato)\b|\{(koru|sen)\}", dil)
             self.assertEqual([len(m["ozet"]), len(m["ozellik"])], [3, 4], dil)
 
     def test_dosyalar_guncel(self):
@@ -45,8 +48,10 @@ class Ortak:
         kaynak = (lib / "metin/metin.dart").read_text()
 
         def ad(anahtar):
-            return re.findall(r"'([^']*)'", re.search(rf"get {anahtar} => _\((.*?)\);", kaynak, re.S)[1])
-        for i, dil in enumerate(self.U.METIN):   # uygulamadaki dil sırasıyla aynı
+            return re.findall(r"'([^']*)'", re.search(rf"get {anahtar} =>\s*_\((.*?)\);", kaynak, re.S)[1])
+        diller = re.findall(r"^  (\w{2})\('", kaynak + "".join(p.read_text() for p in (lib / "metin").glob("*.dart")), re.M)
+        for dil in self.U.METIN:
+            i = diller.index(dil)
             m = self.U.METIN[dil]
             self.assertEqual(m["gizlilik"], ad("gizlilik")[i])
             self.assertEqual(m["kosullar"], ad("kosullar")[i])
@@ -57,8 +62,22 @@ class Ortak:
         self.assertIn(S.POSTA, ayar)
 
 
+class ReklamAyari(unittest.TestCase):
+    def test_ayar_dosyalari(self):
+        """Uygulamanın okuduğu dosya: iki platformda üçer dolu kimlik, hiçbiri başka yerde yinelenmez."""
+        gorulen = []
+        for kod in ("eda", "ebato", "gradika"):
+            a = json.loads((S.KOK / f"reklam/{kod}.json").read_text())
+            self.assertIs(type(a["acik"]), bool)
+            for p in ("android", "ios"):
+                self.assertEqual(set(a[p]), {"uygulama", "banner", "gecis"})
+                gorulen += a[p].values()
+        self.assertTrue(all(gorulen))
+        self.assertEqual(len(set(gorulen)), 18)
+
+
 class Gradika(Ortak, unittest.TestCase):
-    U, KLASOR, DUGMELER = gradika, "kagit_okuma", ["ayarlar"]
+    U, KLASOR, DUGMELER = gradika, "kagit_okuma", ["ayarlar", "reklamIlgi"]
 
 
 class Eda(Ortak, unittest.TestCase):
@@ -74,11 +93,11 @@ class Eda(Ortak, unittest.TestCase):
 
 
 class Ebato(Ortak, unittest.TestCase):
-    U, KLASOR, BAGLANTI = ebato, "foto_olcu", ["baglanti.dart"]
-    DUGMELER = ["ayarlar", "yedekAl", "yedekYukle", "silinenler", "cek", "pdfGonder"]
+    U, KLASOR = ebato, "foto_olcu"
+    DUGMELER = ["ayarlar", "yedekAl", "yedekYukle", "silinenler", "cek", "pdfGonder", "reklamIlgi"]
 
     def test_soylenen_davranis_kodda(self):
-        """Sayfa «30 gün», «3 iş», «buluta girmez», «internet yok» diyor; dördü de kodda durmalı."""
+        """Sayfa «30 gün», «3 iş», «buluta girmez» diyor; üçü de kodda durmalı."""
         kok = APPS / "foto_olcu"
         if not kok.exists():
             self.skipTest("uygulama kaynağı yok")
@@ -87,7 +106,6 @@ class Ebato(Ortak, unittest.TestCase):
         self.assertRegex("".join(p.read_text() for p in (kok / "paketler/is_defteri/lib").rglob("*.dart")), r"int ucretsizIs = 3;")
         self.assertIn("isExcludedFromBackup = true", oku("uygulama/ios/Runner/AppDelegate.swift"))
         self.assertIn('<exclude domain="root"', oku("uygulama/android/app/src/main/res/xml/veri_tasima.xml"))
-        self.assertRegex(oku("uygulama/android/app/src/main/AndroidManifest.xml"), r'INTERNET" tools:node="remove"')
 
 
 if __name__ == "__main__":

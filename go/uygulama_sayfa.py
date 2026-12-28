@@ -3,6 +3,7 @@
 
 Uygulama dosyası şunları verir: AD, KOD, RENK (açık, koyu), TARIH, METIN {dil: …}; `main(modül)` üretir ya da denetler."""
 import html
+import re
 import sys
 from pathlib import Path
 
@@ -97,8 +98,10 @@ def dosyalar(uyg):
 
 
 def sitemap(uyg, eski):
-    """Saf: site haritasına eksik adresleri ekler; yinelenince aynı sonuç."""
+    """Saf: site haritasına eksik adresleri ekler, olanın tarihini yeniler; yinelenince aynı sonuç."""
     ek = [f"{ALAN}/{uyg.KOD}/{dil}/{uc}" for dil in uyg.METIN for uc in ("", "privacy", "terms")]
+    for u in ek:
+        eski = re.sub(rf"(<loc>{re.escape(u)}</loc><lastmod>)[^<]*", rf"\g<1>{uyg.TARIH}", eski)
     yeni = "".join(f"  <url><loc>{u}</loc><lastmod>{uyg.TARIH}</lastmod></url>\n" for u in ek if f"<loc>{u}</loc>" not in eski)
     return eski.replace("</urlset>", yeni + "</urlset>")
 
