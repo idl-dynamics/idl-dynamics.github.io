@@ -22,6 +22,7 @@ class T(unittest.TestCase):
     def test_apple_kampanya(self):
         a = "https://apps.apple.com/app/id1"
         self.assertEqual(u.apple_adres(a, "ig_rozet", ""), a + "?ct=ig_rozet&mt=8")
+        self.assertEqual(u.PT, "128506614")   # kurucu 28.12: App Store kampanya kodu
         self.assertEqual(u.apple_adres(a, "ig_rozet", "123"), a + "?pt=123&ct=ig_rozet&mt=8")
         self.assertEqual(u.apple_adres("", "x", ""), "")
 
@@ -68,7 +69,7 @@ class T(unittest.TestCase):
         """27.12: Yoklama ders daveti öğrenciye gider; iPhone'da öğretmen sayfası (ppid) açılmaz, dokunuş «davet» diye sayılır."""
         for ad in ("yoklama", "attendance"):
             g, s = self._ac(ad, "?k=ogrenci&r=davet")
-            self.assertEqual(g, f"https://apps.apple.com/app/id6760389433?ct=davet_{ad}&mt=8")
+            self.assertEqual(g, f"https://apps.apple.com/app/id6760389433?pt={u.PT}&ct=davet_{ad}&mt=8")
             self.assertTrue(s.endswith(f"?g={ad}-ogrenci&r=p%3Adavet"), s)
             self.assertIn("utm_source%3Ddavet%26", self._ac(ad, "?k=ogrenci&r=davet", ua="Android")[0])
             self.assertIn("ppid=", self._ac(ad)[0])   # öğretmen gönderileri değişmez
@@ -78,14 +79,14 @@ class T(unittest.TestCase):
         site = "https://idldynamics.com/soru/kpss/x/"
         for ref in ("", site, "https://www.idldynamics.com/"):
             g, s = self._ac("kpss", "?r=soru", ref=ref)
-            self.assertIn("?ct=soru_kpss&mt=8&ppid=", g); self.assertTrue(s.endswith("?g=kpss&r=p%3Asoru"), s)
+            self.assertIn(f"?pt={u.PT}&ct=soru_kpss&mt=8&ppid=", g); self.assertTrue(s.endswith("?g=kpss&r=p%3Asoru"), s)
         g, _ = self._ac("kpss", "?r=soru", ua="Android", ref=site)
         self.assertTrue(g.endswith("id=com.idldynamics.kpss&referrer=utm_source%3Dsoru%26utm_medium%3Dgo%26utm_campaign%3Dsoru_kpss"), g)
         self.assertIn("ct=site_kpss&", self._ac("kpss", ref=site)[0])           # sitedeki kaynaksız bağlantı
         for ad, v in u.GO.items():
             if v[2]:
                 for ref in ("", "https://l.instagram.com/"):                    # profil bağlantısı eskisi gibi
-                    self.assertIn(f"?ct={v[5]}&mt=8", self._ac(ad, ref=ref)[0], ad)
+                    self.assertIn(f"?pt={u.PT}&ct={v[5]}&mt=8", self._ac(ad, ref=ref)[0], ad)
             if v[3]:
                 self.assertTrue(self._ac(ad, ua="Android")[0].endswith(f"utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3D{v[5]}"), ad)
                 self.assertIn("details?id=" + v[3] + "&referrer=utm_source%3Dsoru%26", self._ac(ad, "?r=soru", ua="Android")[0], ad)

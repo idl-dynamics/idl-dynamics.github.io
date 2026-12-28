@@ -54,7 +54,7 @@ YAZI = {"tr": ("Mağazaya yönlendiriliyorsun…", "App Store", "Google Play"),
         "fi": ("Siirrytään kauppaan…", "App Store", "Google Play"),
         "id": ("Membuka toko aplikasi…", "App Store", "Google Play")}
 
-PT = os.environ.get("APPLE_PT", "")  # ATIF-1: ASC › Analytics › Kampanya bağlantısı jetonu (gizli değil); boşsa pt eklenmez
+PT = os.environ.get("APPLE_PT", "128506614")  # ATIF-1: ASC › Analytics › Kampanya bağlantısı jetonu (gizli değil); boşsa pt eklenmez
 
 
 def apple_adres(ios: str, kaynak: str, pt: str = PT) -> str:
