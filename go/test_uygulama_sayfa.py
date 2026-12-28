@@ -4,6 +4,7 @@ import json
 import re
 import unittest
 
+import buttonword
 import ebato
 import eda
 import gradika
@@ -112,6 +113,10 @@ class Ebato(Ortak, unittest.TestCase):
 
 class Loopglow(Ortak, unittest.TestCase):
     U, KLASOR, DUGMELER = loopglow, "yorunge", ["gununParkuru", "reklamIlgi"]
+
+
+class Buttonword(Ortak, unittest.TestCase):
+    U, KLASOR, DUGMELER = buttonword, "dugme", ["gununHalkasi", "reklamIlgi"]
 
 
 if __name__ == "__main__":
