@@ -86,7 +86,7 @@ METIN = {
                     ("Tagesstrecke", "Jeden Tag bekommen alle dieselbe Strecke. Dein Ergebnis kannst du als Bild teilen."),
                     ("Geht auch offline", "Die Level und die Tagesstrecke entstehen auf deinem Telefon.")],
         "yakinda": "Die Versionen für iPhone und Android sind in Arbeit.",
-        "gizlilik": "Datenschutz", "kosullar": "Nutzungsbedingungen", "kisaca": "Kurz gesagt",
+        "gizlilik": "Datenschutz", "kosullar": "Bedingungen", "kisaca": "Kurz gesagt",
         "ozet": ["Kein Konto. Ohne Kauf siehst du Werbung; Werbung nach deinen Interessen nur, wenn du sie wählst.",
                  "Deine Level und Zeiten bleiben auf deinem Telefon; wir können sie nicht sehen.",
                  "Dein Ergebnisbild teilst nur du selbst."],
