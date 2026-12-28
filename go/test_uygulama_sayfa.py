@@ -7,6 +7,7 @@ import unittest
 import ebato
 import eda
 import gradika
+import loopglow
 import uygulama_sayfa as S
 
 APPS = next((k / "applications" for k in S.KOK.parents if (k / "applications").is_dir()), S.KOK.parent / "applications")   # ayrı worktree'de de bulunur
@@ -106,6 +107,11 @@ class Ebato(Ortak, unittest.TestCase):
         self.assertRegex("".join(p.read_text() for p in (kok / "paketler/is_defteri/lib").rglob("*.dart")), r"int ucretsizIs = 3;")
         self.assertIn("isExcludedFromBackup = true", oku("uygulama/ios/Runner/AppDelegate.swift"))
         self.assertIn('<exclude domain="root"', oku("uygulama/android/app/src/main/res/xml/veri_tasima.xml"))
+
+
+
+class Loopglow(Ortak, unittest.TestCase):
+    U, KLASOR, DUGMELER = loopglow, "yorunge", ["gununParkuru", "reklamIlgi"]
 
 
 if __name__ == "__main__":
