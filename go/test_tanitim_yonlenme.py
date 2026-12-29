@@ -24,6 +24,13 @@ class Yonlenme(unittest.TestCase):
     def test_magaza_dugmesi_duruyor(self):
         self.assertEqual([a for a in SAYFALAR if 'class="rozetler"' not in oku(a) and 'id="android"' not in oku(a)], [])
 
+    def test_uretici_kaynak_etiketi_basar(self):  # HD-1211: yeniden üretim indirme kaynağını siliyordu
+        sp = importlib.util.spec_from_file_location("t", KOK / "go" / "uret_tanitim.py")
+        t = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(t)
+        self.assertIn("ct=site", t.rozetler("https://apps.apple.com/app/id1", "x", "tr"))
+        self.assertEqual([a for a in SAYFALAR if re.search(r'id="ios" href="[^"?]*"', oku(a))], [])
+
     def test_uretici_betik_eklemez(self):
         sp = importlib.util.spec_from_file_location("t", KOK / "go" / "uret_tanitim.py")
         t = importlib.util.module_from_spec(sp)

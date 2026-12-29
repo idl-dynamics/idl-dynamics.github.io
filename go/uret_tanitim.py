@@ -9,6 +9,8 @@ import html
 import importlib.util
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parents[1]
@@ -19,13 +21,13 @@ SINAV = [("Her soruda adım adım çözüm", "Sonuca nasıl ulaşıldığını s
          ("İkiz Soru", "Yanlış yaptığın sorunun aynı mantıkta bir benzeriyle hemen pratik yaparsın."),
          ("Reklam yok", "Çalışırken araya hiçbir şey girmez.")]
 YENI = {
-    "lgs": dict(dil="tr", ad="LGS Sınav Koçu", baslik="LGS Sınav Koçu — LGS Matematik Hazırlık", logo="📘", kategori="EducationalApplication", os="iOS, Android",
-                slogan="8. sınıfta LGS Matematik için her gün biraz.", tanim="LGS Matematik için özgün sorular, adım adım çözüm ve ilerleme takibi.",
-                ozellik=[("LGS Matematik", "Uygulama ekibinin yazdığı özgün sorular; çıkmış soru değildir.")] + SINAV,
+    "lgs": dict(dil="tr", ad="LGS Sınav Koçu", baslik="LGS Sınav Koçu — Altı Dersten LGS Hazırlık", logo="📘", kategori="EducationalApplication", os="iOS, Android",
+                slogan="8. sınıfta LGS’ye her gün biraz.", tanim="LGS’nin altı dersinden özgün sorular, adım adım çözüm ve ilerleme takibi.",
+                ozellik=[("Altı ders", "Türkçe, Matematik, Fen Bilimleri, İnkılap Tarihi, Din Kültürü ve İngilizce. Uygulama ekibinin yazdığı özgün sorular; çıkmış soru değildir.")] + SINAV,
                 not_="LGS Sınav Koçu bağımsız bir çalışma uygulamasıdır; MEB veya herhangi bir kamu kurumu ile bağlantılı değildir."),
-    "yks": dict(dil="tr", ad="YKS Sınav Koçu", baslik="YKS Sınav Koçu — TYT Matematik Hazırlık", logo="🎓", kategori="EducationalApplication", os="iOS, Android",
-                slogan="Üniversite yolunda TYT Matematik için düzenli çalış.", tanim="TYT Matematik için özgün sorular, adım adım çözüm ve ilerleme takibi.",
-                ozellik=[("TYT Matematik", "Uygulama ekibinin yazdığı özgün sorular; çıkmış soru değildir.")] + SINAV,
+    "yks": dict(dil="tr", ad="YKS Sınav Koçu", baslik="YKS Sınav Koçu — Dokuz Dersten TYT Hazırlık", logo="🎓", kategori="EducationalApplication", os="iOS, Android",
+                slogan="Üniversite yolunda TYT’ye her gün biraz.", tanim="TYT’nin dokuz dersinden özgün sorular, adım adım çözüm ve ilerleme takibi.",
+                ozellik=[("Dokuz ders", "Türkçe, Matematik, Tarih, Coğrafya, Felsefe, Din Kültürü, Fizik, Kimya ve Biyoloji. Uygulama ekibinin yazdığı özgün sorular; çıkmış soru değildir.")] + SINAV,
                 not_="YKS Sınav Koçu bağımsız bir çalışma uygulamasıdır; ÖSYM veya herhangi bir kamu kurumu ile bağlantılı değildir."),
     "yds": dict(dil="tr", ad="YDS Sınav Koçu", baslik="YDS Sınav Koçu — YDS ve YÖKDİL Hazırlık", logo="🌍", kategori="EducationalApplication", os="iOS, Android",
                 slogan="YDS ve YÖKDİL için çözümlü İngilizce sorular.", tanim="YDS ve YÖKDİL için özgün İngilizce sorular, adım adım çözüm ve ilerleme takibi.",
@@ -51,6 +53,7 @@ def rozetler(ios, paket, dil, apple_var=True):
     y, e = YAZI[dil], html.escape
     s = []
     if ios:
+        ios = ios.split("?")[0] + "?pt=128506614&ct=site&mt=8"  # indirme kaynağı etiketi; yeniden üretimde düşüyordu (HD-1211)
         s.append(f'    <a class="rozet" id="ios" href="{e(ios)}"><img alt="{e(y["apple"])}" src="{APPLE_ROZET}{y["ay"]}"></a>')
     elif apple_var:
         s.append(f'    <span class="rozet pasif"><img alt="App Store ({y["yok"]})" src="{APPLE_ROZET}{y["ay"]}"></span>')
@@ -128,6 +131,8 @@ def main():
     for ad, v in YENI.items():
         (KOK / ad).mkdir(exist_ok=True)
         (KOK / ad / "index.html").write_text(yeni_sayfa(ad, v, u.GO[ad][2], u.GO[ad][3], stil, (KOK / f"{ad}-terms.html").exists()), encoding="utf-8")
+    for b in ("ic_baglanti.py", "paylasim.py"):  # uygulama bandı, iç bağlantı ve paylaşım etiketi her üretimde geri gelir (HD-1211)
+        subprocess.run([sys.executable, str(KOK / "go" / b)], check=True)
     print("✓ tanıtım:", ", ".join((*MEVCUT, *YENI)))
 
 
