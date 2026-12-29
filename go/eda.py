@@ -10,15 +10,15 @@ import reklam_metni as R
 import uygulama_sayfa as S
 from uygulama_sayfa import E, M
 
-AD, KOD, RENK, TARIH = "Qadaly", "eda", ("#3D4A8A", "#B9C3FF"), "2026-12-28"
+AD, KOD, RENK, TARIH = "Qadaly", "eda", ("#3D4A8A", "#B9C3FF"), "2026-12-29"
 
 METIN = {
     "tr": {
-        "ad": "Türkçe", "tarih": "Son güncelleme: 28 Aralık 2026",
+        "ad": "Türkçe", "tarih": "Son güncelleme: 29 Aralık 2026",
         "baslik": "Kaza namazı ve oruç borcunu hesapla, işle, bitir",
         "slogan": "Kaç namazın ve orucun kaldığını hesaplar, her gün işledikçe azaltır, hangi ay biteceğini gösterir.",
         "ozellik": [("Hesap senin dönemine göre", "Haftada kaç gün kıldığını ve her Ramazan kaç gün tuttuğunu yazarsın. Vitri sayıp saymamak sana kalır."),
-                    ("Tek dokunuşla işle", "Bir vakte ya da “Bir günlük kıldım” düğmesine dokun. Unuttuğun güne dönebilir, yanlış dokunuşu geri alabilirsin."),
+                    ("Tek dokunuşla işle", "Bir vakte ya da “Bir günlük kaza kıldım” düğmesine dokun. Unuttuğun güne dönebilir, yanlış dokunuşu geri alabilirsin."),
                     ("Bitiş tarihini gör", "Seçtiğin hedefe ve son 30 gününe göre hangi ay biteceğini söyler. Seri, rozet ya da sıralama yoktur."),
                     ("Kaynağını gösterir", "Hesap kuralları ve kaynakları uygulamanın içinde yazar. Qadaly sayı tutar, dinî hüküm vermez.")],
         "yakinda": "iPhone ve Android sürümü hazırlanıyor.",
@@ -27,8 +27,10 @@ METIN = {
                  "Namaz ve oruç kaydın telefonunda kalır; biz göremeyiz.",
                  "Doğum tarihin ve âdet günlerin yalnız hesapta kullanılır, kaydedilmez."],
         "p": [("Biz kimiz", ["Qadaly'yi IDL Dynamics geliştirir. İletişim: " + M]),
-              ("Telefonunda tutulanlar", ["Şunlar yalnız telefonunda saklanır:", ["kalan namaz ve oruç sayıların", "her gün işlediğin kayıtlar", "hedefin ve ayarların (dil, görünüm, titreşim)"], "Bu kayıt dinî yaşamınla ilgili olduğu için özel bir bilgidir. Bu yüzden telefonundan dışarı göndermeyiz ve göremeyiz."]),
+              ("Telefonunda tutulanlar", ["Şunlar yalnız telefonunda saklanır:", ["kalan namaz ve oruç sayıların", "her gün işlediğin kayıtlar", "hedefin ve ayarların (dil, görünüm, titreşim)", "vakitler için seçtiğin yer ve bildirim istediğin vakitler"], "Bu kayıt dinî yaşamınla ilgili olduğu için özel bir bilgidir. Bu yüzden telefonundan dışarı göndermeyiz ve göremeyiz."]),
               ("Kaydedilmeyenler", ["Hesap sırasında yazdığın doğum tarihi, âdet ve lohusalık günleri yalnız sayıyı bulmak için kullanılır. Hesap bitince saklanmaz; geriye yalnız çıkan sayılar kalır. Cinsiyetini ve mezhebini sormayız."]),
+              ("Vakitler, konum ve bildirimler", ["Namaz vakitleri telefonunda hesaplanır; bunun için bir yer seçmen yeterlidir. “Konumumu kullan” düğmesine basarsan telefonunun yaklaşık konumu bir kez okunur ve listedeki en yakın yer bulunur. Okunan konum kaydedilmez, bize ya da başkasına gönderilmez. Uygulama kapalıyken konumuna bakılmaz.",
+                "Bir vaktin bildirimini açarsan telefonun izin ister. Bildirimler telefonunda kurulur; bizden gönderilmez. İki izni de telefonunun ayarlarından geri alabilirsin."]),
               ("Bilgi ne zaman telefondan çıkar", ["Kaydın yalnız “Yedek al” dediğinde çıkar. Dosya seçtiğin yere ya da uygulamaya gider. Yedek dosyası şifreli değildir; sayılarını ve günlük kaydını içerir, güvenli bir yerde tut.",
                 "Bize e-posta yazarsan adresin, mesajın, uygulama sürümün ve telefonunun türü bize ulaşır. Bunları yalnız yanıt vermek için kullanırız, en çok 12 ay saklarız. E-postalarımız Google'ın Gmail hizmetinde durur. Mesajına namaz ve oruç kaydını yazman gerekmez."]),
               R.alim("tr"),
@@ -51,11 +53,11 @@ METIN = {
               ("Hukuk ve iletişim", ["Türkiye Cumhuriyeti hukuku uygulanır; yaşadığın ülkenin zorunlu tüketici hakları saklıdır. Soruların için: " + M])],
     },
     "en": {
-        "ad": "English", "tarih": "Last updated: 28 December 2026",
+        "ad": "English", "tarih": "Last updated: 29 December 2026",
         "baslik": "Count your missed prayers and fasts, and finish them",
         "slogan": "Qadaly works out how many prayers and fasts you have left to make up, counts them down each day, and shows the month you will finish.",
         "ozellik": [("A count that fits your past", "Say how many days a week you prayed and how many days you fasted each Ramadan. Count Witr or leave it out."),
-                    ("Record with one tap", "Tap a prayer, or “I prayed one day’s worth”. You can go back to a day you forgot and undo a wrong tap."),
+                    ("Record with one tap", "Tap a prayer, or “I made up one day’s prayers”. You can go back to a day you forgot and undo a wrong tap."),
                     ("See when you will finish", "The finish month follows your goal and your last 30 days. There are no streaks, badges or rankings."),
                     ("Shows its sources", "The counting rules and their sources are inside the app. Qadaly keeps count and does not give religious rulings.")],
         "yakinda": "The iPhone and Android versions are on the way.",
@@ -64,8 +66,10 @@ METIN = {
                  "Your prayer and fasting record stays on your phone; we can’t see it.",
                  "Your date of birth and menstruation days are used only for the count and are not saved."],
         "p": [("Who we are", ["Qadaly is made by IDL Dynamics. Contact: " + M]),
-              ("What stays on your phone", ["These are stored only on your phone:", ["how many prayers and fasts you have left", "what you record each day", "your goal and settings (language, appearance, vibration)"], "This record is about your religious life, so it is sensitive. That is why we never send it off your phone and can’t see it."]),
+              ("What stays on your phone", ["These are stored only on your phone:", ["how many prayers and fasts you have left", "what you record each day", "your goal and settings (language, appearance, vibration)", "the place you chose for prayer times and the prayers you want alerts for"], "This record is about your religious life, so it is sensitive. That is why we never send it off your phone and can’t see it."]),
               ("What is not saved", ["The date of birth and the days of menstruation and postnatal bleeding you enter are used only to work out the count. They are not kept afterwards; only the resulting numbers remain. We don’t ask your gender or school of law."]),
+              ("Prayer times, location, and notifications", ["Prayer times are worked out on your phone; you only need to choose a place. If you tap “Use my location”, your phone’s approximate location is read once to find the nearest place in the list. That location is not saved and is not sent to us or anyone else. The app does not check your location while it is closed.",
+                "If you turn on an alert for a prayer, your phone asks for permission. Alerts are set up on your phone; we don’t send them. You can take back both permissions in your phone settings."]),
               ("When information leaves your phone", ["Your record leaves only when you choose “Make a backup”. The file goes to the place or app you pick. The backup file is not encrypted; it contains your numbers and daily record, so keep it somewhere safe.",
                 "If you email us, we receive your address, your message, your app version and your type of phone. We use these only to reply and keep them for at most 12 months. Our email is held in Google’s Gmail service. You don’t need to include your prayer or fasting record."]),
               R.alim("en"),
@@ -88,7 +92,7 @@ METIN = {
               ("Law and contact", ["The laws of the Republic of Türkiye apply, without affecting the mandatory consumer rights of the country where you live. Questions: " + M])],
     },
     "id": {
-        "ad": "Bahasa Indonesia", "tarih": "Terakhir diperbarui: 28 Desember 2026",
+        "ad": "Bahasa Indonesia", "tarih": "Terakhir diperbarui: 29 Desember 2026",
         "baslik": "Hitung utang salat dan puasa, catat, lalu tuntaskan",
         "slogan": "Qadaly menghitung berapa salat dan puasa yang masih harus kamu qadha, menguranginya setiap hari, dan menunjukkan bulan selesainya.",
         "ozellik": [("Hitungan sesuai masa lalumu", "Tulis berapa hari seminggu kamu salat dan berapa hari kamu puasa di tiap Ramadan. Witir boleh dihitung, boleh tidak."),
@@ -101,8 +105,10 @@ METIN = {
                  "Catatan salat dan puasamu tetap di ponselmu; kami tidak bisa melihatnya.",
                  "Tanggal lahir dan hari haidmu hanya dipakai untuk menghitung dan tidak disimpan."],
         "p": [("Siapa kami", ["Qadaly dibuat oleh IDL Dynamics. Kontak: " + M]),
-              ("Yang tersimpan di ponselmu", ["Hal-hal ini hanya disimpan di ponselmu:", ["jumlah salat dan puasa yang tersisa", "yang kamu catat setiap hari", "target dan pengaturanmu (bahasa, tampilan, getaran)"], "Catatan ini menyangkut kehidupan beragamamu, jadi bersifat sensitif. Karena itu kami tidak mengirimnya keluar dari ponselmu dan tidak bisa melihatnya."]),
+              ("Yang tersimpan di ponselmu", ["Hal-hal ini hanya disimpan di ponselmu:", ["jumlah salat dan puasa yang tersisa", "yang kamu catat setiap hari", "target dan pengaturanmu (bahasa, tampilan, getaran)", "tempat yang kamu pilih untuk jadwal salat dan salat yang ingin kamu ingatkan"], "Catatan ini menyangkut kehidupan beragamamu, jadi bersifat sensitif. Karena itu kami tidak mengirimnya keluar dari ponselmu dan tidak bisa melihatnya."]),
               ("Yang tidak disimpan", ["Tanggal lahir serta hari haid dan nifas yang kamu isi hanya dipakai untuk menghitung jumlah. Setelah itu tidak disimpan; yang tersisa hanya angka hasilnya. Kami tidak menanyakan jenis kelamin atau mazhabmu."]),
+              ("Jadwal salat, lokasi, dan notifikasi", ["Jadwal salat dihitung di ponselmu; kamu cukup memilih tempat. Jika kamu mengetuk “Pakai lokasiku”, perkiraan lokasi ponselmu dibaca satu kali untuk mencari tempat terdekat dalam daftar. Lokasi itu tidak disimpan dan tidak dikirim kepada kami atau siapa pun. Aplikasi tidak memeriksa lokasimu saat ditutup.",
+                "Jika kamu menyalakan pengingat untuk suatu salat, ponselmu akan meminta izin. Pengingat dibuat di ponselmu, bukan dikirim oleh kami. Kamu bisa mencabut kedua izin itu di pengaturan ponsel."]),
               ("Kapan informasi keluar dari ponsel", ["Catatanmu keluar hanya saat kamu memilih “Buat cadangan”. Berkasnya dikirim ke tempat atau aplikasi yang kamu pilih. Berkas cadangan tidak dienkripsi; isinya angka dan catatan harianmu, jadi simpan di tempat yang aman.",
                 "Jika kamu mengirim email, kami menerima alamat, pesan, versi aplikasi, dan jenis ponselmu. Semua itu hanya dipakai untuk membalas dan disimpan paling lama 12 bulan. Email kami tersimpan di layanan Gmail milik Google. Kamu tidak perlu menuliskan catatan salat atau puasamu."]),
               R.alim("id", "kamu"),

@@ -84,7 +84,7 @@ class Gradika(Ortak, unittest.TestCase):
 
 
 class Eda(Ortak, unittest.TestCase):
-    U, KLASOR, DUGMELER = eda, "kaza_defteri", ["ayarlar", "yedekAl", "yedekYukle", "hepsiniSil", "birGunluk"]
+    U, KLASOR, DUGMELER = eda, "kaza_defteri", ["ayarlar", "yedekAl", "yedekYukle", "hepsiniSil", "birGunluk", "konumKullan"]
 
     def test_kaydedilmeyen_gercekten_kaydedilmiyor(self):
         """Sayfa «doğum tarihin ve âdet günlerin kaydedilmez» diyor; deftere yazılan alanlarda bunlar olmamalı."""

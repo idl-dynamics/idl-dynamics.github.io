@@ -15,32 +15,32 @@ ORTAK = {
     "tr": ("Reklamlar",
            "Satın almadıysan uygulama reklam gösterir. Reklamları Unity LevelPlay ve reklam ortakları sunar. Bunun için telefonunun türünü, internet adresini (IP), bundan çıkan yaklaşık konumunu, bir cihaz kimliğini ve reklamla etkileşimini işleyebilirler. {koru} onlara verilmez. Ayrıntı: "
            + U("Unity gizlilik politikası") + ".",
-           "Uygulama açılırken sitemizden reklam ayarlarını içeren küçük bir dosya indirir; seninle ilgili bilgi göndermez.",
+           "Uygulama açılırken sitemizden reklam ayarlarını ve son sürüm numarasını içeren küçük dosyalar indirir; seninle ilgili bilgi göndermez.",
            "Satın aldığında reklamların hepsi kalkar."),
     "en": ("Ads",
            "If you haven’t bought the app, it shows ads. They are served by Unity LevelPlay and its ad partners. To do this, they may process your type of phone, your internet (IP) address, the approximate location it suggests, a device identifier, and how you interact with ads. {koru} are not given to them. Details: "
            + U("Unity privacy policy") + ".",
-           "When it starts, the app downloads a small file with ad settings from our website; it sends no information about you.",
+           "When it starts, the app downloads small files with ad settings and the latest version number from our website; it sends no information about you.",
            "Buying the upgrade removes all ads."),
     "de": ("Werbung",
            "Wenn du nicht gekauft hast, zeigt die App Werbung. Sie kommt von Unity LevelPlay und dessen Werbepartnern. Dafür können sie deinen Telefontyp, deine Internetadresse (IP), den daraus abgeleiteten ungefähren Standort, eine Gerätekennung und deine Reaktion auf Werbung verarbeiten. {koru} erhalten sie nicht. Mehr dazu: "
            + U("Datenschutzerklärung von Unity") + ".",
-           "Beim Start lädt die App eine kleine Datei mit Werbeeinstellungen von unserer Website; Angaben über dich sendet sie dabei nicht.",
+           "Beim Start lädt die App kleine Dateien mit Werbeeinstellungen und der neuesten Versionsnummer von unserer Website; Angaben über dich sendet sie dabei nicht.",
            "Mit dem Kauf verschwindet die Werbung ganz."),
     "id": ("Iklan",
            "Jika {sen} belum membeli, aplikasi menampilkan iklan. Iklan disediakan oleh Unity LevelPlay dan mitra iklannya. Untuk itu mereka dapat memproses jenis ponsel, alamat internet (IP), perkiraan lokasi dari alamat itu, pengenal perangkat, dan interaksi {sen} dengan iklan. {koru} tidak diberikan kepada mereka. Selengkapnya: "
            + U("kebijakan privasi Unity") + ".",
-           "Saat dibuka, aplikasi mengunduh berkas kecil berisi pengaturan iklan dari situs kami; tidak ada informasi tentang {sen} yang dikirim.",
+           "Saat dibuka, aplikasi mengunduh berkas kecil berisi pengaturan iklan dan nomor versi terbaru dari situs kami; tidak ada informasi tentang {sen} yang dikirim.",
            "Setelah {sen} membeli, semua iklan hilang."),
     "pt": ("Anúncios",
            "Se você não comprou, o app mostra anúncios. Eles são fornecidos pela Unity LevelPlay e seus parceiros de publicidade. Para isso, eles podem tratar o tipo do seu celular, seu endereço de internet (IP), a localização aproximada que ele indica, um identificador do aparelho e a sua interação com os anúncios. {koru} não são entregues a eles. Mais detalhes: "
            + U("política de privacidade da Unity") + ".",
-           "Ao abrir, o app baixa do nosso site um pequeno arquivo com as configurações dos anúncios; nenhuma informação sobre você é enviada.",
+           "Ao abrir, o app baixa do nosso site pequenos arquivos com as configurações dos anúncios e o número da versão mais recente; nenhuma informação sobre você é enviada.",
            "Com a compra, todos os anúncios somem."),
     "vi": ("Quảng cáo",
            "Nếu bạn chưa mua, ứng dụng hiển thị quảng cáo. Quảng cáo do Unity LevelPlay và các đối tác quảng cáo cung cấp. Để làm việc đó, họ có thể xử lý loại điện thoại, địa chỉ internet (IP), vị trí gần đúng suy ra từ địa chỉ đó, một mã nhận dạng thiết bị và cách bạn tương tác với quảng cáo. {koru} không được chuyển cho họ. Chi tiết: "
            + U("chính sách quyền riêng tư của Unity") + ".",
-           "Khi mở, ứng dụng tải từ trang web của chúng tôi một tệp nhỏ chứa cài đặt quảng cáo; không gửi thông tin nào về bạn.",
+           "Khi mở, ứng dụng tải từ trang web của chúng tôi các tệp nhỏ chứa cài đặt quảng cáo và số phiên bản mới nhất; không gửi thông tin nào về bạn.",
            "Khi bạn mua, mọi quảng cáo đều biến mất."),
 }
 # İlgiye göre reklam: kullanıcı seçer. Düğme adı uygulamadaki `reklamIlgi`.
