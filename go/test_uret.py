@@ -40,8 +40,8 @@ class T(unittest.TestCase):
             self.assertIn("apps.apple.com/app/id", h[ad]); self.assertIn(f"id=com.idldynamics.{ad}&", h[ad])
         self.assertIn("apps.apple.com/app/id6840905414", h["yds"]); self.assertIn("details?id=com.idldynamics.yds", h["yds"])  # YDS: 23.12 ölçümü, Play'de yayında
         self.assertIn("id=com.idldynamics.lgs&", h["lgs"]); self.assertNotIn("apps.apple.com", h["lgs"])
-        for ad in ("approva",):
-            self.assertNotIn("apps.apple.com", h[ad]); self.assertNotIn("store/apps/details", h[ad])
+        # Approva yalnız Android: 31.12 ölçümü, Play sayfası girişsiz açılıyor
+        self.assertIn("details?id=com.idldynamics.closedtest&", h["approva"]); self.assertNotIn("apps.apple.com", h["approva"])
 
     def _ac(self, ad, sorgu="", ua="iPhone", gun="2026-12-16", ref=""):
         """Sayfanın betiğini gerçekten çalıştırır (node); dönen: (gidilen adres, sayım adresi)."""

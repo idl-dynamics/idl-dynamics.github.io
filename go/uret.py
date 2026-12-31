@@ -28,7 +28,7 @@ GO = {
     "lgs": ("LGS Sınav Koçu", "tr", None, "com.idldynamics.lgs", "/lgs/", "ig_lgs", ""),  # App Store id6837679523 incelemede
     "yks": ("YKS Sınav Koçu", "tr", "https://apps.apple.com/app/id6840903284", "com.idldynamics.yks", "/yks/", "ig_yks", ""),  # 22.12: iki mağazada yayında (ölçüldü)
     "yds": ("YDS Sınav Koçu", "tr", "https://apps.apple.com/app/id6840905414", "com.idldynamics.yds", "/yds/", "ig_yds", ""),  # 23.12: iki mağazada da yayında (site_magaza.py)
-    "approva": ("Approva", "en", None, None, "/approva/", "ig_approva", ""),  # yalnız Android · com.idldynamics.closedtest
+    "approva": ("Approva", "en", None, "com.idldynamics.closedtest", "/approva/", "ig_approva", ""),  # yalnız Android · 31.12: Play'de herkese açık (site_magaza.py)
     "mathdoku": ("MathDoku X", "en", "https://apps.apple.com/app/id6759137802", "com.idldynamics.mathdoku", "/mathdoku/", "ig_md", ""),
 }
 # KİTLE SAYFALARI (K: magaza_buyume SIRA 27, 16.12): App Store özel ürün sayfaları (ppid). Gönderi adresi go/<ad>/?k=<kitle>;
